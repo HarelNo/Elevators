@@ -1,0 +1,17 @@
+run_timestamp,config_file,config_sha256,building_name,building_type,floors_count,elevators_count,seed,requests_file,requests_count,algorithm,avg_wait_s,avg_travel_s,avg_total_s,p95_total_s,max_total_s,total_stops,full_car_retries
+2026-12-09T16:47:53.0651464,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_up_peak.csv,200,DESTINATION,81.882,74.378,156.260,290.026,341.838,142,198
+2026-12-09T16:47:53.3762891,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_down_peak.csv,200,DESTINATION,112.725,70.305,183.030,402.711,777.081,124,36
+2026-12-09T16:47:53.7054932,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_mixed.csv,200,DESTINATION,127.275,79.678,206.953,444.461,828.754,144,38
+2026-12-09T16:57:25.8328987,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,live-stream(up_peak@12.0/min),4,DESTINATION,0.000,0.000,0.000,0.000,0.000,1,0
+2026-12-09T16:57:51.705864,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,live-stream(up_peak@12.0/min),5,DESTINATION,2.000,13.935,15.935,15.935,15.935,2,0
+2026-12-09T17:07:04.7670196,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,50,DESTINATION,61.970,55.834,117.804,230.598,255.671,49,11
+2026-12-09T17:11:40.9612191,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,20,DESTINATION,40.829,43.113,83.942,130.918,133.351,23,0
+2026-12-09T17:28:25.793269,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,15,DESTINATION,30.124,31.836,61.959,129.757,129.757,16,0
+2026-12-13T10:24:15.4234441,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,interactive-manual(2 manual_ 2 total),2,DESTINATION,5.651,17.459,23.111,23.111,23.111,3,0
+2026-12-13T10:31:59.6825609,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,DESTINATION,72.789,74.059,146.848,294.375,341.708,112,99
+2026-12-13T10:32:00.5662424,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,DESTINATION,100.580,60.408,160.988,459.679,574.802,93,11
+2026-12-13T10:32:01.6716415,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,DESTINATION,128.001,80.476,208.477,451.993,861.298,125,40
+2026-12-13T10:32:02.8016528,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,DESTINATION,177.779,95.272,273.050,524.472,774.289,153,109
+2026-12-13T11:17:06.8086708,config/example.config.json,8ced7037,Ariel Tower,office,23,2,607,data\requests.csv,20,DESTINATION,20.935,68.103,89.038,159.097,194.191,28,1
+2026-12-13T11:25:42.8420039,config/example.config.json,8ced7037,Ariel Tower,office,23,2,15991,data\requests.csv,200,DESTINATION,97.652,84.031,181.684,416.154,743.377,159,39
+2026-12-13T11:29:34.7667289,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,interactive-manual(2 manual_ 2 total),2,DESTINATION,0.000,0.000,0.000,0.000,0.000,2,0

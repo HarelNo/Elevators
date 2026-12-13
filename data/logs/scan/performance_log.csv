@@ -1,0 +1,12 @@
+run_timestamp,config_file,config_sha256,building_name,building_type,floors_count,elevators_count,seed,requests_file,requests_count,algorithm,avg_wait_s,avg_travel_s,avg_total_s,p95_total_s,max_total_s,total_stops,full_car_retries
+2026-12-09T16:47:52.9731882,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_up_peak.csv,200,SCAN,85.363,74.723,160.085,297.673,388.793,148,224
+2026-12-09T16:47:53.3074544,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_down_peak.csv,200,SCAN,114.261,73.252,187.513,452.669,796.898,125,21
+2026-12-09T16:47:53.6308122,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_mixed.csv,200,SCAN,123.424,80.791,204.216,434.740,853.349,148,39
+2026-12-09T17:07:04.6105808,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,50,SCAN,48.810,64.691,113.501,207.835,214.685,51,0
+2026-12-09T17:11:40.8522328,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,20,SCAN,40.829,43.113,83.942,130.918,133.351,23,0
+2026-12-13T10:31:59.5152074,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,SCAN,70.068,71.037,141.105,295.624,347.452,116,130
+2026-12-13T10:32:00.3425674,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,SCAN,101.182,62.569,163.752,451.868,684.068,98,1
+2026-12-13T10:32:01.4030559,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,SCAN,121.222,84.000,205.221,491.092,846.749,121,37
+2026-12-13T10:32:02.4709324,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,SCAN,185.619,93.486,279.105,749.365,883.521,152,103
+2026-12-13T11:17:06.6275119,config/example.config.json,8ced7037,Ariel Tower,office,23,2,607,data\requests.csv,20,SCAN,35.501,39.157,74.659,148.495,152.925,24,0
+2026-12-13T11:25:42.6290066,config/example.config.json,8ced7037,Ariel Tower,office,23,2,15991,data\requests.csv,200,SCAN,104.696,84.400,189.096,452.811,700.589,158,35

@@ -1,0 +1,87 @@
+================================================================================
+                  SMART ELEVATOR SIMULATION - RUN REPORT
+================================================================================
+Run Timestamp     : 2026-12-13 10:24:15
+Algorithm         : 4. Destination Control (DESTINATION)
+Building          : Ariel Tower (type=office, floors=-2..20 [23 total], elevators=2)
+Config File       : config/example.config.json (sha256=8ced7037)
+Seed              : 42
+Workload          : interactive-manual(2 manual, 2 total)
+
+--------------------------------------------------------------------------------
+OVERALL PERFORMANCE STATISTICS
+--------------------------------------------------------------------------------
+Total Requests    : 2
+Completed         : 1
+Average Wait Time : 5.651 s
+Average Travel    : 17.459 s
+Average Total Time: 23.111 s  <-- Primary Objective
+P95 Total Time    : 23.111 s
+Max Total Time    : 23.111 s
+Total Stops       : 3
+Full-Car Retries  : 0
+
+PER-ELEVATOR SUMMARY
+  ID     | Stops      | Final Floor  | Capacity   | Served Floors
+  -------+------------+--------------+------------+-----------------------------
+  E1     | 2          | 8            | 13 / 1000kg | -2..20 (23 floors)
+  E2     | 1          | 13           | 20 / 1600kg | 0..20 (12 floors)
+
+================================================================================
+EXACT ELEVATOR ACTION HISTORY (53 events)
+================================================================================
+TIME (s)   | ELEV | ACTION           | FLOOR | ONBOARD | DETAILS
+-----------+------+------------------+-------+---------+----------------------------------------
+     0.00s | E1   | ASSIGN           |     1 |  0 / 13 | M1 assigned (floor 1 -> 8)
+     0.00s | E1   | MOVE_START       |     0 |  0 / 13 | Moving UP from floor 0 -> 1 (eta=3.65s, queue=[1])
+     0.10s | E2   | ASSIGN           |     0 |  0 / 20 | M2 assigned (floor 0 -> 15)
+     0.10s | E2   | MOVE_START       |    10 |  0 / 20 | Moving DOWN from floor 10 -> 0 (eta=11.33s, queue=[0])
+     1.24s | E2   | FLOOR_PASS       |     9 |  0 / 20 | Passing floor 9 (heading to 0)
+     2.37s | E2   | FLOOR_PASS       |     8 |  0 / 20 | Passing floor 8 (heading to 0)
+     3.50s | E2   | FLOOR_PASS       |     7 |  0 / 20 | Passing floor 7 (heading to 0)
+     3.65s | E1   | ARRIVE           |     1 |  0 / 13 | Arrived at floor 1; opening doors (2.00s)
+     4.64s | E2   | FLOOR_PASS       |     6 |  0 / 20 | Passing floor 6 (heading to 0)
+     5.65s | E1   | DOOR_OPENED      |     1 |  0 / 13 | Doors fully open
+     5.65s | E1   | PICKUP           |     1 |  1 / 13 | M1 boarded -> dst 8 (wait=5.65s)
+     5.65s | E1   | BOARDING         |     1 |  1 / 13 | 1 passenger movement(s), duration=1.54s
+     5.77s | E2   | FLOOR_PASS       |     5 |  0 / 20 | Passing floor 5 (heading to 0)
+     6.90s | E2   | FLOOR_PASS       |     4 |  0 / 20 | Passing floor 4 (heading to 0)
+     7.19s | E1   | DOOR_CLOSING     |     1 |  1 / 13 | Closing doors (2.50s)
+     8.04s | E2   | FLOOR_PASS       |     3 |  0 / 20 | Passing floor 3 (heading to 0)
+     9.17s | E2   | FLOOR_PASS       |     2 |  0 / 20 | Passing floor 2 (heading to 0)
+     9.69s | E1   | DOOR_CLOSED      |     1 |  1 / 13 | Doors closed; queue=[8]
+     9.69s | E1   | MOVE_START       |     1 |  1 / 13 | Moving UP from floor 1 -> 8 (eta=11.42s, queue=[8])
+    10.30s | E2   | FLOOR_PASS       |     1 |  0 / 20 | Passing floor 1 (heading to 0)
+    11.33s | E1   | FLOOR_PASS       |     2 |  1 / 13 | Passing floor 2 (heading to 8)
+    11.44s | E2   | ARRIVE           |     0 |  0 / 20 | Arrived at floor 0; opening doors (1.80s)
+    12.96s | E1   | FLOOR_PASS       |     3 |  1 / 13 | Passing floor 3 (heading to 8)
+    13.24s | E2   | DOOR_OPENED      |     0 |  0 / 20 | Doors fully open
+    13.24s | E2   | PICKUP           |     0 |  1 / 20 | M2 boarded -> dst 15 (wait=13.13s)
+    13.24s | E2   | BOARDING         |     0 |  1 / 20 | 1 passenger movement(s), duration=1.18s
+    14.42s | E2   | DOOR_CLOSING     |     0 |  1 / 20 | Closing doors (2.20s)
+    14.59s | E1   | FLOOR_PASS       |     4 |  1 / 13 | Passing floor 4 (heading to 8)
+    16.22s | E1   | FLOOR_PASS       |     5 |  1 / 13 | Passing floor 5 (heading to 8)
+    16.62s | E2   | DOOR_CLOSED      |     0 |  1 / 20 | Doors closed; queue=[15]
+    16.62s | E2   | MOVE_START       |     0 |  1 / 20 | Moving UP from floor 0 -> 15 (eta=15.50s, queue=[15])
+    17.65s | E2   | FLOOR_PASS       |     1 |  1 / 20 | Passing floor 1 (heading to 15)
+    17.85s | E1   | FLOOR_PASS       |     6 |  1 / 13 | Passing floor 6 (heading to 8)
+    18.69s | E2   | FLOOR_PASS       |     2 |  1 / 20 | Passing floor 2 (heading to 15)
+    19.48s | E1   | FLOOR_PASS       |     7 |  1 / 13 | Passing floor 7 (heading to 8)
+    19.72s | E2   | FLOOR_PASS       |     3 |  1 / 20 | Passing floor 3 (heading to 15)
+    20.75s | E2   | FLOOR_PASS       |     4 |  1 / 20 | Passing floor 4 (heading to 15)
+    21.11s | E1   | ARRIVE           |     8 |  1 / 13 | Arrived at floor 8; opening doors (2.00s)
+    21.79s | E2   | FLOOR_PASS       |     5 |  1 / 20 | Passing floor 5 (heading to 15)
+    22.82s | E2   | FLOOR_PASS       |     6 |  1 / 20 | Passing floor 6 (heading to 15)
+    23.11s | E1   | DOOR_OPENED      |     8 |  1 / 13 | Doors fully open
+    23.11s | E1   | DROPOFF          |     8 |  1 / 13 | M1 exited (wait=5.65s, travel=17.46s, total=23.11s)
+    23.11s | E1   | BOARDING         |     8 |  0 / 13 | 1 passenger movement(s), duration=0.92s
+    23.85s | E2   | FLOOR_PASS       |     7 |  1 / 20 | Passing floor 7 (heading to 15)
+    24.03s | E1   | DOOR_CLOSING     |     8 |  0 / 13 | Closing doors (2.50s)
+    24.89s | E2   | FLOOR_PASS       |     8 |  1 / 20 | Passing floor 8 (heading to 15)
+    25.92s | E2   | FLOOR_PASS       |     9 |  1 / 20 | Passing floor 9 (heading to 15)
+    26.53s | E1   | DOOR_CLOSED      |     8 |  0 / 13 | Doors closed; queue=[]
+    26.53s | E1   | IDLE             |     8 |  0 / 13 | Queue empty; waiting for calls
+    26.95s | E2   | FLOOR_PASS       |    10 |  1 / 20 | Passing floor 10 (heading to 15)
+    27.99s | E2   | FLOOR_PASS       |    11 |  1 / 20 | Passing floor 11 (heading to 15)
+    29.02s | E2   | FLOOR_PASS       |    12 |  1 / 20 | Passing floor 12 (heading to 15)
+    30.05s | E2   | FLOOR_PASS       |    13 |  1 / 20 | Passing floor 13 (heading to 15)

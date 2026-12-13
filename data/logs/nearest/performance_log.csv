@@ -1,0 +1,13 @@
+run_timestamp,config_file,config_sha256,building_name,building_type,floors_count,elevators_count,seed,requests_file,requests_count,algorithm,avg_wait_s,avg_travel_s,avg_total_s,p95_total_s,max_total_s,total_stops,full_car_retries
+2026-12-09T16:47:52.9333199,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_up_peak.csv,200,NEAREST,79.367,75.303,154.670,315.547,376.010,153,235
+2026-12-09T16:47:53.2772404,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_down_peak.csv,200,NEAREST,148.403,66.773,215.176,600.182,1078.479,132,28
+2026-12-09T16:47:53.599097,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests_mixed.csv,200,NEAREST,143.338,84.668,228.006,491.240,1049.175,154,51
+2026-12-09T17:07:04.5734428,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,50,NEAREST,77.402,56.412,133.814,239.128,246.413,49,8
+2026-12-09T17:11:40.80841,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,20,NEAREST,42.055,57.711,99.766,163.576,184.029,23,0
+2026-12-09T17:23:41.0772628,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,live-stream(mixed@20.0/min),38,NEAREST,16.429,31.346,47.775,73.230,73.230,17,0
+2026-12-13T10:31:59.4086277,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,NEAREST,67.121,75.934,143.055,305.127,339.058,122,155
+2026-12-13T10:32:00.2300351,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,NEAREST,107.459,70.083,177.541,458.364,583.274,97,8
+2026-12-13T10:32:01.2708416,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,NEAREST,133.935,85.181,219.117,523.725,882.147,127,62
+2026-12-13T10:32:02.2370655,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,data\requests.csv,150,NEAREST,191.754,95.493,287.248,770.805,909.997,156,114
+2026-12-13T11:17:06.4866954,config/example.config.json,8ced7037,Ariel Tower,office,23,2,607,data\requests.csv,20,NEAREST,28.859,71.646,100.505,189.427,202.828,28,2
+2026-12-13T11:25:42.475008,config/example.config.json,8ced7037,Ariel Tower,office,23,2,15991,data\requests.csv,200,NEAREST,124.597,85.834,210.431,492.716,801.320,160,87

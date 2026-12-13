@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "building": {
+    "name": "Ariel Tower",
+    "floors": { "min": -2, "max": 20 },
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": { "min": -2, "max": 20 },
+        "initial_floor": 0,
+        "max_weight_kg": 1000,
+        "max_persons": 13,
+        "door_open_s": 2.0,
+        "door_close_s": 2.5,
+        "max_speed_floors_per_s": 0.8,
+        "acceleration_floors_per_s2": 0.3,
+        "boarding_time_s": { "mean": 1.2, "std": 0.3, "min": 0.3, "max": 5.0 }
+      }
+    ]
+  }
+}

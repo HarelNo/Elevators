@@ -1,0 +1,1584 @@
+================================================================================
+                  SMART ELEVATOR SIMULATION - RUN REPORT
+================================================================================
+Run Timestamp     : 2026-12-13 10:32:01
+Algorithm         : 1. Nearest Car with Direction (NEAREST)
+Building          : Ariel Tower (type=office, floors=-2..20 [23 total], elevators=2)
+Config File       : config/example.config.json (sha256=8ced7037)
+Seed              : 42
+Workload          : data\requests.csv (150 reqs)
+
+--------------------------------------------------------------------------------
+OVERALL PERFORMANCE STATISTICS
+--------------------------------------------------------------------------------
+Total Requests    : 150
+Completed         : 150
+Average Wait Time : 133.935 s
+Average Travel    : 85.181 s
+Average Total Time: 219.117 s  <-- Primary Objective
+P95 Total Time    : 523.725 s
+Max Total Time    : 882.147 s
+Total Stops       : 127
+Full-Car Retries  : 62
+
+PER-ELEVATOR SUMMARY
+  ID     | Stops      | Final Floor  | Capacity   | Served Floors
+  -------+------------+--------------+------------+-----------------------------
+  E1     | 78         | 1            | 13 / 1000kg | -2..20 (23 floors)
+  E2     | 49         | 20           | 20 / 1600kg | 0..20 (12 floors)
+
+================================================================================
+EXACT ELEVATOR ACTION HISTORY (1550 events)
+================================================================================
+TIME (s)   | ELEV | ACTION           | FLOOR | ONBOARD | DETAILS
+-----------+------+------------------+-------+---------+----------------------------------------
+     3.79s | E2   | ASSIGN           |    19 |  0 / 20 | R1 assigned (floor 19 -> 0)
+     3.79s | E2   | MOVE_START       |    10 |  0 / 20 | Moving UP from floor 10 -> 19 (eta=10.50s, queue=[19])
+     4.96s | E2   | FLOOR_PASS       |    11 |  0 / 20 | Passing floor 11 (heading to 19)
+     6.12s | E2   | FLOOR_PASS       |    12 |  0 / 20 | Passing floor 12 (heading to 19)
+     7.15s | E1   | ASSIGN           |    18 |  0 / 13 | R2 assigned (floor 18 -> -2)
+     7.15s | E1   | MOVE_START       |     0 |  0 / 13 | Moving UP from floor 0 -> 18 (eta=25.17s, queue=[18])
+     7.29s | E2   | FLOOR_PASS       |    13 |  0 / 20 | Passing floor 13 (heading to 19)
+     8.22s | E2   | ASSIGN           |    13 |  0 / 20 | R3 assigned (floor 13 -> 0)
+     8.46s | E2   | FLOOR_PASS       |    14 |  0 / 20 | Passing floor 14 (heading to 19)
+     8.55s | E1   | FLOOR_PASS       |     1 |  0 / 13 | Passing floor 1 (heading to 18)
+     9.17s | E2   | ASSIGN           |    13 |  0 / 20 | R4 assigned (floor 13 -> 0)
+     9.62s | E2   | FLOOR_PASS       |    15 |  0 / 20 | Passing floor 15 (heading to 19)
+     9.95s | E1   | FLOOR_PASS       |     2 |  0 / 13 | Passing floor 2 (heading to 18)
+    10.79s | E2   | FLOOR_PASS       |    16 |  0 / 20 | Passing floor 16 (heading to 19)
+    11.34s | E1   | FLOOR_PASS       |     3 |  0 / 13 | Passing floor 3 (heading to 18)
+    11.96s | E2   | FLOOR_PASS       |    17 |  0 / 20 | Passing floor 17 (heading to 19)
+    12.36s | E1   | ASSIGN           |     0 |  0 / 13 | R5 assigned (floor 0 -> 10)
+    12.74s | E1   | FLOOR_PASS       |     4 |  0 / 13 | Passing floor 4 (heading to 18)
+    13.12s | E2   | FLOOR_PASS       |    18 |  0 / 20 | Passing floor 18 (heading to 19)
+    14.14s | E1   | FLOOR_PASS       |     5 |  0 / 13 | Passing floor 5 (heading to 18)
+    14.29s | E2   | ARRIVE           |    19 |  0 / 20 | Arrived at floor 19; opening doors (1.80s)
+    15.54s | E1   | FLOOR_PASS       |     6 |  0 / 13 | Passing floor 6 (heading to 18)
+    16.09s | E2   | DOOR_OPENED      |    19 |  0 / 20 | Doors fully open
+    16.09s | E2   | PICKUP           |    19 |  1 / 20 | R1 boarded -> dst 0 (wait=12.30s)
+    16.09s | E2   | BOARDING         |    19 |  1 / 20 | 1 passenger movement(s), duration=1.23s
+    16.94s | E1   | FLOOR_PASS       |     7 |  0 / 13 | Passing floor 7 (heading to 18)
+    17.32s | E2   | DOOR_CLOSING     |    19 |  1 / 20 | Closing doors (2.20s)
+    18.34s | E1   | FLOOR_PASS       |     8 |  0 / 13 | Passing floor 8 (heading to 18)
+    19.18s | E1   | ASSIGN           |    10 |  0 / 13 | R6 assigned (floor 10 -> 0)
+    19.52s | E2   | DOOR_CLOSED      |    19 |  1 / 20 | Doors closed; queue=[13, 0]
+    19.52s | E2   | MOVE_START       |    19 |  1 / 20 | Moving DOWN from floor 19 -> 13 (eta=8.00s, queue=[13, 0])
+    19.73s | E1   | FLOOR_PASS       |     9 |  0 / 13 | Passing floor 9 (heading to 18)
+    20.52s | E1   | ASSIGN           |     2 |  0 / 13 | R7 assigned (floor 2 -> 0)
+    20.85s | E2   | FLOOR_PASS       |    18 |  1 / 20 | Passing floor 18 (heading to 13)
+    21.13s | E1   | FLOOR_PASS       |    10 |  0 / 13 | Passing floor 10 (heading to 18)
+    21.46s | E2   | ASSIGN           |    14 |  1 / 20 | R8 assigned (floor 14 -> 0)
+    22.19s | E2   | FLOOR_PASS       |    17 |  1 / 20 | Passing floor 17 (heading to 13)
+    22.53s | E1   | FLOOR_PASS       |    11 |  0 / 13 | Passing floor 11 (heading to 18)
+    23.28s | E1   | ASSIGN           |    -1 |  0 / 13 | R9 assigned (floor -1 -> 0)
+    23.52s | E2   | FLOOR_PASS       |    16 |  1 / 20 | Passing floor 16 (heading to 13)
+    23.93s | E1   | FLOOR_PASS       |    12 |  0 / 13 | Passing floor 12 (heading to 18)
+    24.85s | E2   | FLOOR_PASS       |    15 |  1 / 20 | Passing floor 15 (heading to 13)
+    25.33s | E1   | FLOOR_PASS       |    13 |  0 / 13 | Passing floor 13 (heading to 18)
+    26.19s | E2   | FLOOR_PASS       |    14 |  1 / 20 | Passing floor 14 (heading to 13)
+    26.72s | E1   | FLOOR_PASS       |    14 |  0 / 13 | Passing floor 14 (heading to 18)
+    27.52s | E2   | ARRIVE           |    13 |  1 / 20 | Arrived at floor 13; opening doors (1.80s)
+    27.74s | E1   | ASSIGN           |     0 |  0 / 13 | R10 assigned (floor 0 -> 1)
+    28.12s | E1   | FLOOR_PASS       |    15 |  0 / 13 | Passing floor 15 (heading to 18)
+    29.32s | E2   | DOOR_OPENED      |    13 |  1 / 20 | Doors fully open
+    29.32s | E2   | PICKUP           |    13 |  2 / 20 | R3 boarded -> dst 0 (wait=21.10s)
+    29.32s | E2   | PICKUP           |    13 |  3 / 20 | R4 boarded -> dst 0 (wait=20.15s)
+    29.32s | E2   | BOARDING         |    13 |  3 / 20 | 2 passenger movement(s), duration=1.99s
+    29.52s | E1   | FLOOR_PASS       |    16 |  0 / 13 | Passing floor 16 (heading to 18)
+    30.92s | E1   | FLOOR_PASS       |    17 |  0 / 13 | Passing floor 17 (heading to 18)
+    31.31s | E2   | DOOR_CLOSING     |    13 |  3 / 20 | Closing doors (2.20s)
+    32.32s | E1   | ARRIVE           |    18 |  0 / 13 | Arrived at floor 18; opening doors (2.00s)
+    33.51s | E2   | DOOR_CLOSED      |    13 |  3 / 20 | Doors closed; queue=[0, 14]
+    33.51s | E2   | MOVE_START       |    13 |  3 / 20 | Moving DOWN from floor 13 -> 0 (eta=13.83s, queue=[0, 14])
+    34.32s | E1   | DOOR_OPENED      |    18 |  0 / 13 | Doors fully open
+    34.32s | E1   | PICKUP           |    18 |  1 / 13 | R2 boarded -> dst -2 (wait=27.17s)
+    34.32s | E1   | BOARDING         |    18 |  1 / 13 | 1 passenger movement(s), duration=0.87s
+    34.58s | E2   | FLOOR_PASS       |    12 |  3 / 20 | Passing floor 12 (heading to 0)
+    35.08s | E2   | ASSIGN           |     0 |  3 / 20 | R11 assigned (floor 0 -> 14)
+    35.18s | E1   | DOOR_CLOSING     |    18 |  1 / 13 | Closing doors (2.50s)
+    35.64s | E2   | FLOOR_PASS       |    11 |  3 / 20 | Passing floor 11 (heading to 0)
+    36.70s | E2   | FLOOR_PASS       |    10 |  3 / 20 | Passing floor 10 (heading to 0)
+    36.75s | E2   | ASSIGN           |     0 |  3 / 20 | R12 assigned (floor 0 -> 15)
+    37.68s | E1   | DOOR_CLOSED      |    18 |  1 / 13 | Doors closed; queue=[10, 2, 0, -1, -2]
+    37.68s | E1   | MOVE_START       |    18 |  1 / 13 | Moving DOWN from floor 18 -> 10 (eta=12.67s, queue=[10, 2, 0, -1, -2])
+    37.77s | E2   | FLOOR_PASS       |     9 |  3 / 20 | Passing floor 9 (heading to 0)
+    38.83s | E2   | FLOOR_PASS       |     8 |  3 / 20 | Passing floor 8 (heading to 0)
+    39.27s | E1   | FLOOR_PASS       |    17 |  1 / 13 | Passing floor 17 (heading to 10)
+    39.90s | E2   | FLOOR_PASS       |     7 |  3 / 20 | Passing floor 7 (heading to 0)
+    40.80s | E2   | ASSIGN           |    20 |  3 / 20 | R13 assigned (floor 20 -> 0)
+    40.85s | E1   | FLOOR_PASS       |    16 |  1 / 13 | Passing floor 16 (heading to 10)
+    40.96s | E2   | FLOOR_PASS       |     6 |  3 / 20 | Passing floor 6 (heading to 0)
+    42.03s | E2   | FLOOR_PASS       |     5 |  3 / 20 | Passing floor 5 (heading to 0)
+    42.22s | E1   | ASSIGN           |    11 |  1 / 13 | R14 assigned (floor 11 -> 18)
+    42.43s | E1   | FLOOR_PASS       |    15 |  1 / 13 | Passing floor 15 (heading to 10)
+    42.79s | E1   | ASSIGN           |    12 |  1 / 13 | R15 assigned (floor 12 -> 3)
+    43.09s | E2   | FLOOR_PASS       |     4 |  3 / 20 | Passing floor 4 (heading to 0)
+    44.02s | E1   | FLOOR_PASS       |    14 |  1 / 13 | Passing floor 14 (heading to 10)
+    44.15s | E2   | FLOOR_PASS       |     3 |  3 / 20 | Passing floor 3 (heading to 0)
+    45.22s | E2   | FLOOR_PASS       |     2 |  3 / 20 | Passing floor 2 (heading to 0)
+    45.42s | E2   | ASSIGN           |    16 |  3 / 20 | R16 assigned (floor 16 -> 0)
+    45.60s | E1   | FLOOR_PASS       |    13 |  1 / 13 | Passing floor 13 (heading to 10)
+    46.11s | E1   | ASSIGN           |     1 |  1 / 13 | R17 assigned (floor 1 -> 0)
+    46.28s | E2   | FLOOR_PASS       |     1 |  3 / 20 | Passing floor 1 (heading to 0)
+    47.18s | E1   | FLOOR_PASS       |    12 |  1 / 13 | Passing floor 12 (heading to 10)
+    47.35s | E2   | ARRIVE           |     0 |  3 / 20 | Arrived at floor 0; opening doors (1.80s)
+    48.77s | E1   | FLOOR_PASS       |    11 |  1 / 13 | Passing floor 11 (heading to 10)
+    49.15s | E2   | DOOR_OPENED      |     0 |  3 / 20 | Doors fully open
+    49.15s | E2   | DROPOFF          |     0 |  3 / 20 | R1 exited (wait=12.30s, travel=33.06s, total=45.36s)
+    49.15s | E2   | DROPOFF          |     0 |  3 / 20 | R3 exited (wait=21.10s, travel=19.83s, total=40.93s)
+    49.15s | E2   | DROPOFF          |     0 |  3 / 20 | R4 exited (wait=20.15s, travel=19.83s, total=39.98s)
+    49.15s | E2   | PICKUP           |     0 |  1 / 20 | R11 boarded -> dst 14 (wait=14.07s)
+    49.15s | E2   | PICKUP           |     0 |  2 / 20 | R12 boarded -> dst 15 (wait=12.40s)
+    49.15s | E2   | BOARDING         |     0 |  2 / 20 | 5 passenger movement(s), duration=4.71s
+    50.35s | E1   | ARRIVE           |    10 |  1 / 13 | Arrived at floor 10; opening doors (2.00s)
+    51.21s | E2   | ASSIGN           |     0 |  2 / 20 | R18 assigned (floor 0 -> 13)
+    51.76s | E1   | ASSIGN           |     3 |  1 / 13 | R19 assigned (floor 3 -> 4)
+    52.35s | E1   | DOOR_OPENED      |    10 |  1 / 13 | Doors fully open
+    52.35s | E1   | PICKUP           |    10 |  2 / 13 | R6 boarded -> dst 0 (wait=33.17s)
+    52.35s | E1   | BOARDING         |    10 |  2 / 13 | 1 passenger movement(s), duration=1.65s
+    53.86s | E2   | DOOR_CLOSING     |     0 |  2 / 20 | Closing doors (2.20s)
+    54.00s | E1   | DOOR_CLOSING     |    10 |  2 / 13 | Closing doors (2.50s)
+    54.34s | E2   | ASSIGN           |    12 |  2 / 20 | R20 assigned (floor 12 -> 19)
+    56.06s | E2   | DOOR_CLOSED      |     0 |  2 / 20 | Doors closed; queue=[0, 12, 14, 15, 16, 20]
+    56.06s | E2   | DOOR_OPENING     |     0 |  2 / 20 | Opening doors at current floor 0 (1.80s)
+    56.50s | E1   | DOOR_CLOSED      |    10 |  2 / 13 | Doors closed; queue=[3, 2, 1, 0, -1, -2, 11, 12]
+    56.50s | E1   | MOVE_START       |    10 |  2 / 13 | Moving DOWN from floor 10 -> 3 (eta=11.42s, queue=[3, 2, 1, 0, -1, -2, 11, 12])
+    57.86s | E2   | DOOR_OPENED      |     0 |  2 / 20 | Doors fully open
+    57.86s | E2   | PICKUP           |     0 |  3 / 20 | R18 boarded -> dst 13 (wait=6.65s)
+    57.86s | E2   | BOARDING         |     0 |  3 / 20 | 1 passenger movement(s), duration=1.16s
+    58.13s | E1   | FLOOR_PASS       |     9 |  2 / 13 | Passing floor 9 (heading to 3)
+    58.40s | E1   | ASSIGN           |     9 |  2 / 13 | R21 assigned (floor 9 -> 0)
+    59.02s | E2   | DOOR_CLOSING     |     0 |  3 / 20 | Closing doors (2.20s)
+    59.76s | E1   | FLOOR_PASS       |     8 |  2 / 13 | Passing floor 8 (heading to 3)
+    60.87s | E2   | ASSIGN           |     0 |  3 / 20 | R22 assigned (floor 0 -> 15)
+    61.22s | E2   | DOOR_CLOSED      |     0 |  3 / 20 | Doors closed; queue=[0, 12, 13, 14, 15, 16, 20]
+    61.22s | E2   | DOOR_OPENING     |     0 |  3 / 20 | Opening doors at current floor 0 (1.80s)
+    61.39s | E1   | FLOOR_PASS       |     7 |  2 / 13 | Passing floor 7 (heading to 3)
+    63.02s | E2   | DOOR_OPENED      |     0 |  3 / 20 | Doors fully open
+    63.02s | E2   | PICKUP           |     0 |  4 / 20 | R22 boarded -> dst 15 (wait=2.15s)
+    63.02s | E2   | BOARDING         |     0 |  4 / 20 | 1 passenger movement(s), duration=0.98s
+    63.02s | E1   | FLOOR_PASS       |     6 |  2 / 13 | Passing floor 6 (heading to 3)
+    63.40s | E1   | ASSIGN           |    14 |  2 / 13 | R23 assigned (floor 14 -> 4)
+    63.99s | E2   | DOOR_CLOSING     |     0 |  4 / 20 | Closing doors (2.20s)
+    64.65s | E1   | FLOOR_PASS       |     5 |  2 / 13 | Passing floor 5 (heading to 3)
+    66.19s | E2   | DOOR_CLOSED      |     0 |  4 / 20 | Doors closed; queue=[12, 13, 14, 15, 16, 20]
+    66.19s | E2   | MOVE_START       |     0 |  4 / 20 | Moving UP from floor 0 -> 12 (eta=13.00s, queue=[12, 13, 14, 15, 16, 20])
+    66.28s | E1   | FLOOR_PASS       |     4 |  2 / 13 | Passing floor 4 (heading to 3)
+    67.28s | E2   | FLOOR_PASS       |     1 |  4 / 20 | Passing floor 1 (heading to 12)
+    67.48s | E1   | ASSIGN           |     2 |  2 / 13 | R24 assigned (floor 2 -> 0)
+    67.57s | E1   | ASSIGN           |     3 |  2 / 13 | R25 assigned (floor 3 -> 8)
+    67.91s | E1   | ARRIVE           |     3 |  2 / 13 | Arrived at floor 3; opening doors (2.00s)
+    68.36s | E2   | FLOOR_PASS       |     2 |  4 / 20 | Passing floor 2 (heading to 12)
+    68.86s | E1   | ASSIGN           |     5 |  2 / 13 | R26 assigned (floor 5 -> 1)
+    69.44s | E2   | FLOOR_PASS       |     3 |  4 / 20 | Passing floor 3 (heading to 12)
+    69.91s | E1   | DOOR_OPENED      |     3 |  2 / 13 | Doors fully open
+    69.91s | E1   | PICKUP           |     3 |  3 / 13 | R19 boarded -> dst 4 (wait=18.15s)
+    69.91s | E1   | PICKUP           |     3 |  4 / 13 | R25 boarded -> dst 8 (wait=2.34s)
+    69.91s | E1   | BOARDING         |     3 |  4 / 13 | 2 passenger movement(s), duration=2.63s
+    70.53s | E2   | FLOOR_PASS       |     4 |  4 / 20 | Passing floor 4 (heading to 12)
+    71.61s | E2   | FLOOR_PASS       |     5 |  4 / 20 | Passing floor 5 (heading to 12)
+    72.54s | E1   | DOOR_CLOSING     |     3 |  4 / 13 | Closing doors (2.50s)
+    72.69s | E2   | FLOOR_PASS       |     6 |  4 / 20 | Passing floor 6 (heading to 12)
+    73.78s | E2   | FLOOR_PASS       |     7 |  4 / 20 | Passing floor 7 (heading to 12)
+    73.83s | E1   | ASSIGN           |     6 |  4 / 13 | R27 assigned (floor 6 -> 15)
+    74.86s | E2   | FLOOR_PASS       |     8 |  4 / 20 | Passing floor 8 (heading to 12)
+    75.04s | E1   | DOOR_CLOSED      |     3 |  4 / 13 | Doors closed; queue=[2, 1, 0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 14]
+    75.04s | E1   | MOVE_START       |     3 |  4 / 13 | Moving DOWN from floor 3 -> 2 (eta=3.65s, queue=[2, 1, 0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 14])
+    75.41s | E1   | ASSIGN           |     0 |  4 / 13 | R28 assigned (floor 0 -> 20)
+    75.94s | E2   | FLOOR_PASS       |     9 |  4 / 20 | Passing floor 9 (heading to 12)
+    77.03s | E2   | FLOOR_PASS       |    10 |  4 / 20 | Passing floor 10 (heading to 12)
+    78.11s | E2   | FLOOR_PASS       |    11 |  4 / 20 | Passing floor 11 (heading to 12)
+    78.70s | E1   | ARRIVE           |     2 |  4 / 13 | Arrived at floor 2; opening doors (2.00s)
+    79.19s | E2   | ARRIVE           |    12 |  4 / 20 | Arrived at floor 12; opening doors (1.80s)
+    80.70s | E1   | DOOR_OPENED      |     2 |  4 / 13 | Doors fully open
+    80.70s | E1   | PICKUP           |     2 |  5 / 13 | R7 boarded -> dst 0 (wait=60.18s)
+    80.70s | E1   | PICKUP           |     2 |  6 / 13 | R24 boarded -> dst 0 (wait=13.22s)
+    80.70s | E1   | BOARDING         |     2 |  6 / 13 | 2 passenger movement(s), duration=2.14s
+    80.99s | E2   | DOOR_OPENED      |    12 |  4 / 20 | Doors fully open
+    80.99s | E2   | PICKUP           |    12 |  5 / 20 | R20 boarded -> dst 19 (wait=26.65s)
+    80.99s | E2   | BOARDING         |    12 |  5 / 20 | 1 passenger movement(s), duration=0.90s
+    81.90s | E2   | DOOR_CLOSING     |    12 |  5 / 20 | Closing doors (2.20s)
+    82.84s | E1   | DOOR_CLOSING     |     2 |  6 / 13 | Closing doors (2.50s)
+    84.10s | E2   | DOOR_CLOSED      |    12 |  5 / 20 | Doors closed; queue=[13, 14, 15, 16, 19, 20]
+    84.10s | E2   | MOVE_START       |    12 |  5 / 20 | Moving UP from floor 12 -> 13 (eta=3.16s, queue=[13, 14, 15, 16, 19, 20])
+    85.34s | E1   | DOOR_CLOSED      |     2 |  6 / 13 | Doors closed; queue=[1, 0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 14]
+    85.34s | E1   | MOVE_START       |     2 |  6 / 13 | Moving DOWN from floor 2 -> 1 (eta=3.65s, queue=[1, 0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 14])
+    86.06s | E1   | ASSIGN           |    17 |  6 / 13 | R29 assigned (floor 17 -> 1)
+    87.26s | E2   | ARRIVE           |    13 |  5 / 20 | Arrived at floor 13; opening doors (1.80s)
+    88.99s | E1   | ARRIVE           |     1 |  6 / 13 | Arrived at floor 1; opening doors (2.00s)
+    89.06s | E2   | DOOR_OPENED      |    13 |  5 / 20 | Doors fully open
+    89.06s | E2   | DROPOFF          |    13 |  5 / 20 | R18 exited (wait=6.65s, travel=31.20s, total=37.85s)
+    89.06s | E2   | BOARDING         |    13 |  4 / 20 | 1 passenger movement(s), duration=1.11s
+    89.70s | E1   | ASSIGN           |    13 |  6 / 13 | R30 assigned (floor 13 -> 8)
+    90.17s | E2   | DOOR_CLOSING     |    13 |  4 / 20 | Closing doors (2.20s)
+    90.99s | E1   | DOOR_OPENED      |     1 |  6 / 13 | Doors fully open
+    90.99s | E1   | PICKUP           |     1 |  7 / 13 | R17 boarded -> dst 0 (wait=44.88s)
+    90.99s | E1   | BOARDING         |     1 |  7 / 13 | 1 passenger movement(s), duration=0.84s
+    91.61s | E1   | ASSIGN           |    17 |  7 / 13 | R31 assigned (floor 17 -> 1)
+    91.83s | E1   | DOOR_CLOSING     |     1 |  7 / 13 | Closing doors (2.50s)
+    92.37s | E2   | DOOR_CLOSED      |    13 |  4 / 20 | Doors closed; queue=[14, 15, 16, 19, 20]
+    92.37s | E2   | MOVE_START       |    13 |  4 / 20 | Moving UP from floor 13 -> 14 (eta=3.16s, queue=[14, 15, 16, 19, 20])
+    92.62s | E2   | ASSIGN           |    15 |  4 / 20 | R32 assigned (floor 15 -> 13)
+    94.33s | E1   | DOOR_CLOSED      |     1 |  7 / 13 | Doors closed; queue=[0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 13, 14, 17]
+    94.33s | E1   | MOVE_START       |     1 |  7 / 13 | Moving DOWN from floor 1 -> 0 (eta=3.65s, queue=[0, -1, -2, 4, 5, 6, 8, 9, 11, 12, 13, 14, 17])
+    95.53s | E2   | ARRIVE           |    14 |  4 / 20 | Arrived at floor 14; opening doors (1.80s)
+    97.33s | E2   | DOOR_OPENED      |    14 |  4 / 20 | Doors fully open
+    97.33s | E2   | DROPOFF          |    14 |  4 / 20 | R11 exited (wait=14.07s, travel=48.18s, total=62.25s)
+    97.33s | E2   | PICKUP           |    14 |  4 / 20 | R8 boarded -> dst 0 (wait=75.87s)
+    97.33s | E2   | BOARDING         |    14 |  4 / 20 | 2 passenger movement(s), duration=2.37s
+    97.98s | E1   | ARRIVE           |     0 |  7 / 13 | Arrived at floor 0; opening doors (2.00s)
+    99.71s | E2   | DOOR_CLOSING     |    14 |  4 / 20 | Closing doors (2.20s)
+    99.98s | E1   | DOOR_OPENED      |     0 |  7 / 13 | Doors fully open
+    99.98s | E1   | DROPOFF          |     0 |  7 / 13 | R6 exited (wait=33.17s, travel=47.63s, total=80.80s)
+    99.98s | E1   | DROPOFF          |     0 |  7 / 13 | R7 exited (wait=60.18s, travel=19.29s, total=79.46s)
+    99.98s | E1   | DROPOFF          |     0 |  7 / 13 | R24 exited (wait=13.22s, travel=19.29s, total=32.50s)
+    99.98s | E1   | DROPOFF          |     0 |  7 / 13 | R17 exited (wait=44.88s, travel=8.99s, total=53.87s)
+    99.98s | E1   | PICKUP           |     0 |  4 / 13 | R5 boarded -> dst 10 (wait=87.62s)
+    99.98s | E1   | PICKUP           |     0 |  5 / 13 | R10 boarded -> dst 1 (wait=72.24s)
+    99.98s | E1   | PICKUP           |     0 |  6 / 13 | R28 boarded -> dst 20 (wait=24.57s)
+    99.98s | E1   | BOARDING         |     0 |  6 / 13 | 7 passenger movement(s), duration=9.30s
+   101.35s | E2   | ASSIGN           |    13 |  4 / 20 | R33 assigned (floor 13 -> 0)
+   101.91s | E2   | DOOR_CLOSED      |    14 |  4 / 20 | Doors closed; queue=[15, 16, 19, 20, 13, 0]
+   101.91s | E2   | MOVE_START       |    14 |  4 / 20 | Moving UP from floor 14 -> 15 (eta=3.16s, queue=[15, 16, 19, 20, 13, 0])
+   105.07s | E2   | ARRIVE           |    15 |  4 / 20 | Arrived at floor 15; opening doors (1.80s)
+   106.36s | E2   | ASSIGN           |    14 |  4 / 20 | R34 assigned (floor 14 -> 16)
+   106.87s | E2   | DOOR_OPENED      |    15 |  4 / 20 | Doors fully open
+   106.87s | E2   | DROPOFF          |    15 |  4 / 20 | R12 exited (wait=12.40s, travel=57.72s, total=70.12s)
+   106.87s | E2   | DROPOFF          |    15 |  4 / 20 | R22 exited (wait=2.15s, travel=43.85s, total=46.00s)
+   106.87s | E2   | PICKUP           |    15 |  3 / 20 | R32 boarded -> dst 13 (wait=14.25s)
+   106.87s | E2   | BOARDING         |    15 |  3 / 20 | 3 passenger movement(s), duration=2.88s
+   109.28s | E1   | DOOR_CLOSING     |     0 |  6 / 13 | Closing doors (2.50s)
+   109.31s | E1   | ASSIGN           |     0 |  6 / 13 | R35 assigned (floor 0 -> 19)
+   109.75s | E2   | DOOR_CLOSING     |    15 |  3 / 20 | Closing doors (2.20s)
+   110.65s | E1   | ASSIGN           |    -2 |  6 / 13 | R36 assigned (floor -2 -> 5)
+   111.78s | E1   | DOOR_CLOSED      |     0 |  6 / 13 | Doors closed; queue=[0, -1, -2, 1, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 20]
+   111.78s | E1   | DOOR_OPENING     |     0 |  6 / 13 | Opening doors at current floor 0 (2.00s)
+   111.95s | E2   | DOOR_CLOSED      |    15 |  3 / 20 | Doors closed; queue=[16, 19, 20, 14, 13, 0]
+   111.95s | E2   | MOVE_START       |    15 |  3 / 20 | Moving UP from floor 15 -> 16 (eta=3.16s, queue=[16, 19, 20, 14, 13, 0])
+   111.96s | E1   | ASSIGN           |     2 |  6 / 13 | R37 assigned (floor 2 -> 19)
+   113.62s | E2   | ASSIGN           |    15 |  3 / 20 | R38 assigned (floor 15 -> 0)
+   113.78s | E1   | DOOR_OPENED      |     0 |  6 / 13 | Doors fully open
+   113.78s | E1   | PICKUP           |     0 |  7 / 13 | R35 boarded -> dst 19 (wait=4.47s)
+   113.78s | E1   | BOARDING         |     0 |  7 / 13 | 1 passenger movement(s), duration=0.79s
+   114.58s | E1   | DOOR_CLOSING     |     0 |  7 / 13 | Closing doors (2.50s)
+   115.11s | E2   | ARRIVE           |    16 |  3 / 20 | Arrived at floor 16; opening doors (1.80s)
+   115.40s | E1   | ASSIGN           |    10 |  7 / 13 | R39 assigned (floor 10 -> 2)
+   116.91s | E2   | DOOR_OPENED      |    16 |  3 / 20 | Doors fully open
+   116.91s | E2   | PICKUP           |    16 |  4 / 20 | R16 boarded -> dst 0 (wait=71.49s)
+   116.91s | E2   | BOARDING         |    16 |  4 / 20 | 1 passenger movement(s), duration=0.61s
+   117.08s | E1   | DOOR_CLOSED      |     0 |  7 / 13 | Doors closed; queue=[-1, -2, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 19, 20]
+   117.08s | E1   | MOVE_START       |     0 |  7 / 13 | Moving DOWN from floor 0 -> -1 (eta=3.65s, queue=[-1, -2, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 19, 20])
+   117.27s | E1   | ASSIGN           |     0 |  7 / 13 | R40 assigned (floor 0 -> -2)
+   117.52s | E2   | DOOR_CLOSING     |    16 |  4 / 20 | Closing doors (2.20s)
+   119.12s | E1   | ASSIGN           |    -2 |  7 / 13 | R41 assigned (floor -2 -> 17)
+   119.72s | E2   | DOOR_CLOSED      |    16 |  4 / 20 | Doors closed; queue=[19, 20, 15, 14, 13, 0]
+   119.72s | E2   | MOVE_START       |    16 |  4 / 20 | Moving UP from floor 16 -> 19 (eta=5.48s, queue=[19, 20, 15, 14, 13, 0])
+   120.73s | E1   | ARRIVE           |    -1 |  7 / 13 | Arrived at floor -1; opening doors (2.00s)
+   121.54s | E2   | FLOOR_PASS       |    17 |  4 / 20 | Passing floor 17 (heading to 19)
+   122.73s | E1   | DOOR_OPENED      |    -1 |  7 / 13 | Doors fully open
+   122.73s | E1   | PICKUP           |    -1 |  8 / 13 | R9 boarded -> dst 0 (wait=99.45s)
+   122.73s | E1   | BOARDING         |    -1 |  8 / 13 | 1 passenger movement(s), duration=0.92s
+   123.37s | E2   | FLOOR_PASS       |    18 |  4 / 20 | Passing floor 18 (heading to 19)
+   123.65s | E1   | DOOR_CLOSING     |    -1 |  8 / 13 | Closing doors (2.50s)
+   124.24s | E2   | ASSIGN           |    20 |  4 / 20 | R42 assigned (floor 20 -> 15)
+   124.72s | E2   | ASSIGN           |    17 |  4 / 20 | R43 assigned (floor 17 -> 0)
+   125.19s | E2   | ARRIVE           |    19 |  4 / 20 | Arrived at floor 19; opening doors (1.80s)
+   126.15s | E1   | DOOR_CLOSED      |    -1 |  8 / 13 | Doors closed; queue=[-2, 0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 19, 20]
+   126.15s | E1   | MOVE_START       |    -1 |  8 / 13 | Moving DOWN from floor -1 -> -2 (eta=3.65s, queue=[-2, 0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 19, 20])
+   126.99s | E2   | DOOR_OPENED      |    19 |  4 / 20 | Doors fully open
+   126.99s | E2   | DROPOFF          |    19 |  4 / 20 | R20 exited (wait=26.65s, travel=46.00s, total=72.65s)
+   126.99s | E2   | BOARDING         |    19 |  3 / 20 | 1 passenger movement(s), duration=0.49s
+   127.48s | E2   | DOOR_CLOSING     |    19 |  3 / 20 | Closing doors (2.20s)
+   129.68s | E2   | DOOR_CLOSED      |    19 |  3 / 20 | Doors closed; queue=[20, 17, 15, 14, 13, 0]
+   129.68s | E2   | MOVE_START       |    19 |  3 / 20 | Moving UP from floor 19 -> 20 (eta=3.16s, queue=[20, 17, 15, 14, 13, 0])
+   129.80s | E1   | ARRIVE           |    -2 |  8 / 13 | Arrived at floor -2; opening doors (2.00s)
+   129.95s | E1   | ASSIGN           |     0 |  8 / 13 | R44 assigned (floor 0 -> 14)
+   131.75s | E1   | ASSIGN           |    15 |  8 / 13 | R45 assigned (floor 15 -> 16)
+   131.80s | E1   | DOOR_OPENED      |    -2 |  8 / 13 | Doors fully open
+   131.80s | E1   | DROPOFF          |    -2 |  8 / 13 | R2 exited (wait=27.17s, travel=97.49s, total=124.65s)
+   131.80s | E1   | PICKUP           |    -2 |  8 / 13 | R36 boarded -> dst 5 (wait=21.15s)
+   131.80s | E1   | PICKUP           |    -2 |  9 / 13 | R41 boarded -> dst 17 (wait=12.68s)
+   131.80s | E1   | BOARDING         |    -2 |  9 / 13 | 3 passenger movement(s), duration=3.46s
+   132.71s | E2   | ASSIGN           |    18 |  3 / 20 | R46 assigned (floor 18 -> 0)
+   132.84s | E2   | ARRIVE           |    20 |  3 / 20 | Arrived at floor 20; opening doors (1.80s)
+   133.35s | E1   | ASSIGN           |     5 |  9 / 13 | R47 assigned (floor 5 -> 0)
+   133.93s | E1   | ASSIGN           |     0 |  9 / 13 | R48 assigned (floor 0 -> 4)
+   134.64s | E2   | DOOR_OPENED      |    20 |  3 / 20 | Doors fully open
+   134.64s | E2   | PICKUP           |    20 |  4 / 20 | R13 boarded -> dst 0 (wait=93.84s)
+   134.64s | E2   | PICKUP           |    20 |  5 / 20 | R42 boarded -> dst 15 (wait=10.40s)
+   134.64s | E2   | BOARDING         |    20 |  5 / 20 | 2 passenger movement(s), duration=2.00s
+   135.26s | E1   | DOOR_CLOSING     |    -2 |  9 / 13 | Closing doors (2.50s)
+   136.64s | E2   | DOOR_CLOSING     |    20 |  5 / 20 | Closing doors (2.20s)
+   137.76s | E1   | DOOR_CLOSED      |    -2 |  9 / 13 | Doors closed; queue=[0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20]
+   137.76s | E1   | MOVE_START       |    -2 |  9 / 13 | Moving UP from floor -2 -> 0 (eta=5.16s, queue=[0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20])
+   138.84s | E2   | DOOR_CLOSED      |    20 |  5 / 20 | Doors closed; queue=[18, 17, 15, 14, 13, 0]
+   138.84s | E2   | MOVE_START       |    20 |  5 / 20 | Moving DOWN from floor 20 -> 18 (eta=4.47s, queue=[18, 17, 15, 14, 13, 0])
+   139.78s | E1   | ASSIGN           |     0 |  9 / 13 | R49 assigned (floor 0 -> 19)
+   140.35s | E1   | FLOOR_PASS       |    -1 |  9 / 13 | Passing floor -1 (heading to 0)
+   141.08s | E2   | FLOOR_PASS       |    19 |  5 / 20 | Passing floor 19 (heading to 18)
+   141.73s | E2   | ASSIGN           |    17 |  5 / 20 | R50 assigned (floor 17 -> 0)
+   142.93s | E1   | ARRIVE           |     0 |  9 / 13 | Arrived at floor 0; opening doors (2.00s)
+   143.31s | E2   | ARRIVE           |    18 |  5 / 20 | Arrived at floor 18; opening doors (1.80s)
+   143.32s | E1   | ASSIGN           |    -2 |  9 / 13 | R51 assigned (floor -2 -> 0)
+   144.93s | E1   | DOOR_OPENED      |     0 |  9 / 13 | Doors fully open
+   144.93s | E1   | DROPOFF          |     0 |  9 / 13 | R9 exited (wait=99.45s, travel=22.20s, total=121.65s)
+   144.93s | E1   | PICKUP           |     0 |  9 / 13 | R40 boarded -> dst -2 (wait=27.66s)
+   144.93s | E1   | PICKUP           |     0 | 10 / 13 | R44 boarded -> dst 14 (wait=14.98s)
+   144.93s | E1   | PICKUP           |     0 | 11 / 13 | R48 boarded -> dst 4 (wait=11.00s)
+   144.93s | E1   | PICKUP           |     0 | 12 / 13 | R49 boarded -> dst 19 (wait=5.15s)
+   144.93s | E1   | BOARDING         |     0 | 12 / 13 | 5 passenger movement(s), duration=5.41s
+   145.11s | E2   | DOOR_OPENED      |    18 |  5 / 20 | Doors fully open
+   145.11s | E2   | PICKUP           |    18 |  6 / 20 | R46 boarded -> dst 0 (wait=12.40s)
+   145.11s | E2   | BOARDING         |    18 |  6 / 20 | 1 passenger movement(s), duration=0.99s
+   146.11s | E2   | DOOR_CLOSING     |    18 |  6 / 20 | Closing doors (2.20s)
+   146.24s | E1   | ASSIGN           |     0 | 12 / 13 | R52 assigned (floor 0 -> 14)
+   148.31s | E2   | DOOR_CLOSED      |    18 |  6 / 20 | Doors closed; queue=[17, 15, 14, 13, 0]
+   148.31s | E2   | MOVE_START       |    18 |  6 / 20 | Moving DOWN from floor 18 -> 17 (eta=3.16s, queue=[17, 15, 14, 13, 0])
+   149.75s | E2   | ASSIGN           |    17 |  6 / 20 | R53 assigned (floor 17 -> 0)
+   150.34s | E1   | DOOR_CLOSING     |     0 | 12 / 13 | Closing doors (2.50s)
+   150.86s | E2   | ASSIGN           |    20 |  6 / 20 | R54 assigned (floor 20 -> 0)
+   151.47s | E2   | ARRIVE           |    17 |  6 / 20 | Arrived at floor 17; opening doors (1.80s)
+   152.84s | E1   | DOOR_CLOSED      |     0 | 12 / 13 | Doors closed; queue=[0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, -2]
+   152.84s | E1   | DOOR_OPENING     |     0 | 12 / 13 | Opening doors at current floor 0 (2.00s)
+   153.27s | E2   | DOOR_OPENED      |    17 |  6 / 20 | Doors fully open
+   153.27s | E2   | PICKUP           |    17 |  7 / 20 | R43 boarded -> dst 0 (wait=28.55s)
+   153.27s | E2   | PICKUP           |    17 |  8 / 20 | R50 boarded -> dst 0 (wait=11.54s)
+   153.27s | E2   | PICKUP           |    17 |  9 / 20 | R53 boarded -> dst 0 (wait=3.52s)
+   153.27s | E2   | BOARDING         |    17 |  9 / 20 | 3 passenger movement(s), duration=3.38s
+   153.33s | E1   | ASSIGN           |     0 | 12 / 13 | R55 assigned (floor 0 -> 11)
+   154.69s | E1   | ASSIGN           |     0 | 12 / 13 | R56 assigned (floor 0 -> 13)
+   154.84s | E1   | DOOR_OPENED      |     0 | 12 / 13 | Doors fully open
+   154.84s | E1   | PICKUP           |     0 | 13 / 13 | R52 boarded -> dst 14 (wait=8.60s)
+   154.84s | E1   | FULL_RETRY       |     0 | 13 / 13 | R55 could not board (car full) -> re-issued as R55_retry1
+   154.84s | E1   | FULL_RETRY       |     0 | 13 / 13 | R56 could not board (car full) -> re-issued as R56_retry1
+   154.84s | E1   | BOARDING         |     0 | 13 / 13 | 1 passenger movement(s), duration=0.88s
+   154.84s | E2   | ASSIGN           |     0 |  9 / 20 | R55_retry1 assigned (floor 0 -> 11)
+   154.84s | E2   | ASSIGN           |     0 |  9 / 20 | R56_retry1 assigned (floor 0 -> 13)
+   155.72s | E1   | DOOR_CLOSING     |     0 | 13 / 13 | Closing doors (2.50s)
+   156.65s | E2   | DOOR_CLOSING     |    17 |  9 / 20 | Closing doors (2.20s)
+   158.22s | E1   | DOOR_CLOSED      |     0 | 13 / 13 | Doors closed; queue=[1, 4, 5, 8, 10, 14, 17, 19, 20, -2]
+   158.22s | E1   | MOVE_START       |     0 | 13 / 13 | Moving UP from floor 0 -> 1 (eta=3.65s, queue=[1, 4, 5, 8, 10, 14, 17, 19, 20, -2])
+   158.85s | E2   | DOOR_CLOSED      |    17 |  9 / 20 | Doors closed; queue=[15, 14, 13, 0, 20]
+   158.85s | E2   | MOVE_START       |    17 |  9 / 20 | Moving DOWN from floor 17 -> 15 (eta=4.47s, queue=[15, 14, 13, 0, 20])
+   160.68s | E1   | ASSIGN           |     0 | 13 / 13 | R57 assigned (floor 0 -> 9)
+   161.08s | E2   | FLOOR_PASS       |    16 |  9 / 20 | Passing floor 16 (heading to 15)
+   161.87s | E1   | ARRIVE           |     1 | 13 / 13 | Arrived at floor 1; opening doors (2.00s)
+   163.32s | E2   | ARRIVE           |    15 |  9 / 20 | Arrived at floor 15; opening doors (1.80s)
+   163.87s | E1   | DOOR_OPENED      |     1 | 13 / 13 | Doors fully open
+   163.87s | E1   | DROPOFF          |     1 | 13 / 13 | R10 exited (wait=72.24s, travel=63.89s, total=136.13s)
+   163.87s | E1   | BOARDING         |     1 | 12 / 13 | 1 passenger movement(s), duration=1.52s
+   165.12s | E2   | DOOR_OPENED      |    15 |  9 / 20 | Doors fully open
+   165.12s | E2   | DROPOFF          |    15 |  9 / 20 | R42 exited (wait=10.40s, travel=30.48s, total=40.88s)
+   165.12s | E2   | PICKUP           |    15 |  9 / 20 | R38 boarded -> dst 0 (wait=51.50s)
+   165.12s | E2   | BOARDING         |    15 |  9 / 20 | 2 passenger movement(s), duration=1.67s
+   165.39s | E1   | DOOR_CLOSING     |     1 | 12 / 13 | Closing doors (2.50s)
+   165.46s | E2   | ASSIGN           |     0 |  9 / 20 | R58 assigned (floor 0 -> 19)
+   166.79s | E2   | DOOR_CLOSING     |    15 |  9 / 20 | Closing doors (2.20s)
+   167.89s | E1   | DOOR_CLOSED      |     1 | 12 / 13 | Doors closed; queue=[2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 0, -2]
+   167.89s | E1   | MOVE_START       |     1 | 12 / 13 | Moving UP from floor 1 -> 2 (eta=3.65s, queue=[2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 0, -2])
+   168.25s | E1   | ASSIGN           |     6 | 12 / 13 | R59 assigned (floor 6 -> 9)
+   168.99s | E2   | DOOR_CLOSED      |    15 |  9 / 20 | Doors closed; queue=[14, 13, 0, 20]
+   168.99s | E2   | MOVE_START       |    15 |  9 / 20 | Moving DOWN from floor 15 -> 14 (eta=3.16s, queue=[14, 13, 0, 20])
+   169.62s | E1   | ASSIGN           |    -2 | 12 / 13 | R60 assigned (floor -2 -> 0)
+   171.55s | E1   | ARRIVE           |     2 | 12 / 13 | Arrived at floor 2; opening doors (2.00s)
+   172.16s | E2   | ARRIVE           |    14 |  9 / 20 | Arrived at floor 14; opening doors (1.80s)
+   173.10s | E1   | ASSIGN           |     4 | 12 / 13 | R61 assigned (floor 4 -> 0)
+   173.55s | E1   | DOOR_OPENED      |     2 | 12 / 13 | Doors fully open
+   173.55s | E1   | PICKUP           |     2 | 13 / 13 | R37 boarded -> dst 19 (wait=61.59s)
+   173.55s | E1   | BOARDING         |     2 | 13 / 13 | 1 passenger movement(s), duration=1.27s
+   173.96s | E2   | DOOR_OPENED      |    14 |  9 / 20 | Doors fully open
+   173.96s | E2   | PICKUP           |    14 | 10 / 20 | R34 boarded -> dst 16 (wait=67.60s)
+   173.96s | E2   | BOARDING         |    14 | 10 / 20 | 1 passenger movement(s), duration=1.28s
+   174.82s | E1   | DOOR_CLOSING     |     2 | 13 / 13 | Closing doors (2.50s)
+   175.24s | E2   | DOOR_CLOSING     |    14 | 10 / 20 | Closing doors (2.20s)
+   177.32s | E1   | DOOR_CLOSED      |     2 | 13 / 13 | Doors closed; queue=[4, 5, 8, 10, 14, 17, 19, 20, -2]
+   177.32s | E1   | MOVE_START       |     2 | 13 / 13 | Moving UP from floor 2 -> 4 (eta=5.16s, queue=[4, 5, 8, 10, 14, 17, 19, 20, -2])
+   177.44s | E2   | DOOR_CLOSED      |    14 | 10 / 20 | Doors closed; queue=[13, 0, 16, 20]
+   177.44s | E2   | MOVE_START       |    14 | 10 / 20 | Moving DOWN from floor 14 -> 13 (eta=3.16s, queue=[13, 0, 16, 20])
+   179.90s | E1   | FLOOR_PASS       |     3 | 13 / 13 | Passing floor 3 (heading to 4)
+   180.08s | E1   | ASSIGN           |     0 | 13 / 13 | R62 assigned (floor 0 -> 4)
+   180.60s | E2   | ARRIVE           |    13 | 10 / 20 | Arrived at floor 13; opening doors (1.80s)
+   180.72s | E2   | ASSIGN           |    19 | 10 / 20 | R63 assigned (floor 19 -> 17)
+   182.40s | E2   | DOOR_OPENED      |    13 | 10 / 20 | Doors fully open
+   182.40s | E2   | DROPOFF          |    13 | 10 / 20 | R32 exited (wait=14.25s, travel=75.53s, total=89.78s)
+   182.40s | E2   | PICKUP           |    13 | 10 / 20 | R33 boarded -> dst 0 (wait=81.05s)
+   182.40s | E2   | BOARDING         |    13 | 10 / 20 | 2 passenger movement(s), duration=1.75s
+   182.48s | E1   | ARRIVE           |     4 | 13 / 13 | Arrived at floor 4; opening doors (2.00s)
+   184.15s | E2   | DOOR_CLOSING     |    13 | 10 / 20 | Closing doors (2.20s)
+   184.48s | E1   | DOOR_OPENED      |     4 | 13 / 13 | Doors fully open
+   184.48s | E1   | DROPOFF          |     4 | 13 / 13 | R19 exited (wait=18.15s, travel=114.57s, total=132.72s)
+   184.48s | E1   | DROPOFF          |     4 | 13 / 13 | R48 exited (wait=11.00s, travel=39.56s, total=50.55s)
+   184.48s | E1   | PICKUP           |     4 | 12 / 13 | R61 boarded -> dst 0 (wait=11.38s)
+   184.48s | E1   | BOARDING         |     4 | 12 / 13 | 3 passenger movement(s), duration=3.77s
+   185.55s | E2   | ASSIGN           |    20 | 10 / 20 | R64 assigned (floor 20 -> 0)
+   186.35s | E2   | DOOR_CLOSED      |    13 | 10 / 20 | Doors closed; queue=[0, 16, 19, 20]
+   186.35s | E2   | MOVE_START       |    13 | 10 / 20 | Moving DOWN from floor 13 -> 0 (eta=13.83s, queue=[0, 16, 19, 20])
+   187.41s | E2   | FLOOR_PASS       |    12 | 10 / 20 | Passing floor 12 (heading to 0)
+   188.25s | E1   | DOOR_CLOSING     |     4 | 12 / 13 | Closing doors (2.50s)
+   188.44s | E1   | ASSIGN           |     5 | 12 / 13 | R65 assigned (floor 5 -> -1)
+   188.48s | E2   | FLOOR_PASS       |    11 | 10 / 20 | Passing floor 11 (heading to 0)
+   189.54s | E2   | FLOOR_PASS       |    10 | 10 / 20 | Passing floor 10 (heading to 0)
+   190.25s | E1   | ASSIGN           |    15 | 12 / 13 | R66 assigned (floor 15 -> 18)
+   190.61s | E2   | FLOOR_PASS       |     9 | 10 / 20 | Passing floor 9 (heading to 0)
+   190.75s | E1   | DOOR_CLOSED      |     4 | 12 / 13 | Doors closed; queue=[5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 0, -2]
+   190.75s | E1   | MOVE_START       |     4 | 12 / 13 | Moving UP from floor 4 -> 5 (eta=3.65s, queue=[5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 0, -2])
+   191.31s | E1   | ASSIGN           |     0 | 12 / 13 | R67 assigned (floor 0 -> -1)
+   191.67s | E2   | FLOOR_PASS       |     8 | 10 / 20 | Passing floor 8 (heading to 0)
+   192.74s | E2   | FLOOR_PASS       |     7 | 10 / 20 | Passing floor 7 (heading to 0)
+   193.58s | E1   | ASSIGN           |     0 | 12 / 13 | R68 assigned (floor 0 -> 8)
+   193.80s | E2   | FLOOR_PASS       |     6 | 10 / 20 | Passing floor 6 (heading to 0)
+   194.41s | E1   | ARRIVE           |     5 | 12 / 13 | Arrived at floor 5; opening doors (2.00s)
+   194.86s | E2   | FLOOR_PASS       |     5 | 10 / 20 | Passing floor 5 (heading to 0)
+   195.93s | E2   | FLOOR_PASS       |     4 | 10 / 20 | Passing floor 4 (heading to 0)
+   196.41s | E1   | DOOR_OPENED      |     5 | 12 / 13 | Doors fully open
+   196.41s | E1   | DROPOFF          |     5 | 12 / 13 | R36 exited (wait=21.15s, travel=64.60s, total=85.76s)
+   196.41s | E1   | PICKUP           |     5 | 12 / 13 | R26 boarded -> dst 1 (wait=127.55s)
+   196.41s | E1   | PICKUP           |     5 | 13 / 13 | R47 boarded -> dst 0 (wait=63.06s)
+   196.41s | E1   | FULL_RETRY       |     5 | 13 / 13 | R65 could not board (car full) -> re-issued as R65_retry1
+   196.41s | E1   | BOARDING         |     5 | 13 / 13 | 3 passenger movement(s), duration=3.51s
+   196.41s | E1   | ASSIGN           |     5 | 13 / 13 | R65_retry1 assigned (floor 5 -> -1)
+   196.52s | E1   | ASSIGN           |    -2 | 13 / 13 | R69 assigned (floor -2 -> 12)
+   196.91s | E2   | ASSIGN           |     0 | 10 / 20 | R70 assigned (floor 0 -> 11)
+   196.99s | E2   | FLOOR_PASS       |     3 | 10 / 20 | Passing floor 3 (heading to 0)
+   198.06s | E2   | FLOOR_PASS       |     2 | 10 / 20 | Passing floor 2 (heading to 0)
+   198.92s | E1   | ASSIGN           |     9 | 13 / 13 | R71 assigned (floor 9 -> 0)
+   199.00s | E1   | ASSIGN           |     9 | 13 / 13 | R72 assigned (floor 9 -> 17)
+   199.11s | E2   | ASSIGN           |    17 | 10 / 20 | R73 assigned (floor 17 -> 18)
+   199.12s | E2   | FLOOR_PASS       |     1 | 10 / 20 | Passing floor 1 (heading to 0)
+   199.91s | E1   | DOOR_CLOSING     |     5 | 13 / 13 | Closing doors (2.50s)
+   200.18s | E2   | ARRIVE           |     0 | 10 / 20 | Arrived at floor 0; opening doors (1.80s)
+   201.04s | E1   | ASSIGN           |    13 | 13 / 13 | R74 assigned (floor 13 -> 9)
+   201.98s | E2   | DOOR_OPENED      |     0 | 10 / 20 | Doors fully open
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R8 exited (wait=75.87s, travel=104.65s, total=180.52s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R16 exited (wait=71.49s, travel=85.08s, total=156.56s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R13 exited (wait=93.84s, travel=67.34s, total=161.18s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R46 exited (wait=12.40s, travel=56.87s, total=69.27s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R43 exited (wait=28.55s, travel=48.72s, total=77.26s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R50 exited (wait=11.54s, travel=48.72s, total=60.25s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R53 exited (wait=3.52s, travel=48.72s, total=52.23s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R38 exited (wait=51.50s, travel=36.86s, total=88.36s)
+   201.98s | E2   | DROPOFF          |     0 | 10 / 20 | R33 exited (wait=81.05s, travel=19.58s, total=100.63s)
+   201.98s | E2   | PICKUP           |     0 |  2 / 20 | R55_retry1 boarded -> dst 11 (wait=47.15s)
+   201.98s | E2   | PICKUP           |     0 |  3 / 20 | R56_retry1 boarded -> dst 13 (wait=47.15s)
+   201.98s | E2   | PICKUP           |     0 |  4 / 20 | R58 boarded -> dst 19 (wait=36.52s)
+   201.98s | E2   | PICKUP           |     0 |  5 / 20 | R70 boarded -> dst 11 (wait=5.07s)
+   201.98s | E2   | BOARDING         |     0 |  5 / 20 | 13 passenger movement(s), duration=13.33s
+   202.41s | E1   | DOOR_CLOSED      |     5 | 13 / 13 | Doors closed; queue=[8, 10, 14, 17, 19, 20, 1, 0, -2]
+   202.41s | E1   | MOVE_START       |     5 | 13 / 13 | Moving UP from floor 5 -> 8 (eta=6.42s, queue=[8, 10, 14, 17, 19, 20, 1, 0, -2])
+   204.14s | E1   | ASSIGN           |     2 | 13 / 13 | R75 assigned (floor 2 -> 0)
+   204.55s | E1   | FLOOR_PASS       |     6 | 13 / 13 | Passing floor 6 (heading to 8)
+   205.61s | E2   | ASSIGN           |    13 |  5 / 20 | R76 assigned (floor 13 -> 0)
+   206.69s | E1   | FLOOR_PASS       |     7 | 13 / 13 | Passing floor 7 (heading to 8)
+   208.83s | E1   | ARRIVE           |     8 | 13 / 13 | Arrived at floor 8; opening doors (2.00s)
+   210.83s | E1   | DOOR_OPENED      |     8 | 13 / 13 | Doors fully open
+   210.83s | E1   | DROPOFF          |     8 | 13 / 13 | R25 exited (wait=2.34s, travel=140.92s, total=143.26s)
+   210.83s | E1   | BOARDING         |     8 | 12 / 13 | 1 passenger movement(s), duration=1.47s
+   212.30s | E1   | DOOR_CLOSING     |     8 | 12 / 13 | Closing doors (2.50s)
+   213.83s | E1   | ASSIGN           |     1 | 12 / 13 | R77 assigned (floor 1 -> -2)
+   214.80s | E1   | DOOR_CLOSED      |     8 | 12 / 13 | Doors closed; queue=[9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 6, 5, 2, 1, 0, -2]
+   214.80s | E1   | MOVE_START       |     8 | 12 / 13 | Moving UP from floor 8 -> 9 (eta=3.65s, queue=[9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 6, 5, 2, 1, 0, -2])
+   215.24s | E1   | ASSIGN           |     9 | 12 / 13 | R78 assigned (floor 9 -> 0)
+   215.31s | E2   | DOOR_CLOSING     |     0 |  5 / 20 | Closing doors (2.20s)
+   217.51s | E2   | DOOR_CLOSED      |     0 |  5 / 20 | Doors closed; queue=[11, 13, 16, 17, 19, 20]
+   217.51s | E2   | MOVE_START       |     0 |  5 / 20 | Moving UP from floor 0 -> 11 (eta=12.17s, queue=[11, 13, 16, 17, 19, 20])
+   218.28s | E1   | ASSIGN           |     3 | 12 / 13 | R79 assigned (floor 3 -> 0)
+   218.45s | E1   | ARRIVE           |     9 | 12 / 13 | Arrived at floor 9; opening doors (2.00s)
+   218.62s | E2   | FLOOR_PASS       |     1 |  5 / 20 | Passing floor 1 (heading to 11)
+   219.72s | E2   | FLOOR_PASS       |     2 |  5 / 20 | Passing floor 2 (heading to 11)
+   220.45s | E1   | DOOR_OPENED      |     9 | 12 / 13 | Doors fully open
+   220.45s | E1   | PICKUP           |     9 | 13 / 13 | R21 boarded -> dst 0 (wait=162.05s)
+   220.45s | E1   | FULL_RETRY       |     9 | 13 / 13 | R71 could not board (car full) -> re-issued as R71_retry1
+   220.45s | E1   | FULL_RETRY       |     9 | 13 / 13 | R72 could not board (car full) -> re-issued as R72_retry1
+   220.45s | E1   | FULL_RETRY       |     9 | 13 / 13 | R78 could not board (car full) -> re-issued as R78_retry1
+   220.45s | E1   | BOARDING         |     9 | 13 / 13 | 1 passenger movement(s), duration=1.27s
+   220.45s | E1   | ASSIGN           |     9 | 13 / 13 | R71_retry1 assigned (floor 9 -> 0)
+   220.45s | E1   | ASSIGN           |     9 | 13 / 13 | R72_retry1 assigned (floor 9 -> 17)
+   220.45s | E1   | ASSIGN           |     9 | 13 / 13 | R78_retry1 assigned (floor 9 -> 0)
+   220.83s | E2   | FLOOR_PASS       |     3 |  5 / 20 | Passing floor 3 (heading to 11)
+   221.71s | E1   | DOOR_CLOSING     |     9 | 13 / 13 | Closing doors (2.50s)
+   221.94s | E2   | FLOOR_PASS       |     4 |  5 / 20 | Passing floor 4 (heading to 11)
+   222.57s | E2   | ASSIGN           |    20 |  5 / 20 | R80 assigned (floor 20 -> 0)
+   223.04s | E2   | FLOOR_PASS       |     5 |  5 / 20 | Passing floor 5 (heading to 11)
+   224.15s | E2   | FLOOR_PASS       |     6 |  5 / 20 | Passing floor 6 (heading to 11)
+   224.21s | E1   | DOOR_CLOSED      |     9 | 13 / 13 | Doors closed; queue=[10, 14, 17, 19, 20, 1, 0, -2]
+   224.21s | E1   | MOVE_START       |     9 | 13 / 13 | Moving UP from floor 9 -> 10 (eta=3.65s, queue=[10, 14, 17, 19, 20, 1, 0, -2])
+   225.25s | E2   | FLOOR_PASS       |     7 |  5 / 20 | Passing floor 7 (heading to 11)
+   226.36s | E2   | FLOOR_PASS       |     8 |  5 / 20 | Passing floor 8 (heading to 11)
+   227.47s | E2   | FLOOR_PASS       |     9 |  5 / 20 | Passing floor 9 (heading to 11)
+   227.87s | E1   | ARRIVE           |    10 | 13 / 13 | Arrived at floor 10; opening doors (2.00s)
+   228.57s | E2   | FLOOR_PASS       |    10 |  5 / 20 | Passing floor 10 (heading to 11)
+   229.12s | E1   | ASSIGN           |    -2 | 13 / 13 | R81 assigned (floor -2 -> 7)
+   229.68s | E2   | ARRIVE           |    11 |  5 / 20 | Arrived at floor 11; opening doors (1.80s)
+   229.87s | E1   | DOOR_OPENED      |    10 | 13 / 13 | Doors fully open
+   229.87s | E1   | DROPOFF          |    10 | 13 / 13 | R5 exited (wait=87.62s, travel=129.88s, total=217.51s)
+   229.87s | E1   | PICKUP           |    10 | 13 / 13 | R39 boarded -> dst 2 (wait=114.47s)
+   229.87s | E1   | BOARDING         |    10 | 13 / 13 | 2 passenger movement(s), duration=2.45s
+   231.48s | E2   | DOOR_OPENED      |    11 |  5 / 20 | Doors fully open
+   231.48s | E2   | DROPOFF          |    11 |  5 / 20 | R55_retry1 exited (wait=47.15s, travel=29.49s, total=76.64s)
+   231.48s | E2   | DROPOFF          |    11 |  5 / 20 | R70 exited (wait=5.07s, travel=29.49s, total=34.57s)
+   231.48s | E2   | BOARDING         |    11 |  3 / 20 | 2 passenger movement(s), duration=2.11s
+   231.78s | E1   | ASSIGN           |     0 | 13 / 13 | R82 assigned (floor 0 -> -2)
+   232.32s | E1   | DOOR_CLOSING     |    10 | 13 / 13 | Closing doors (2.50s)
+   233.59s | E2   | DOOR_CLOSING     |    11 |  3 / 20 | Closing doors (2.20s)
+   234.82s | E1   | DOOR_CLOSED      |    10 | 13 / 13 | Doors closed; queue=[14, 17, 19, 20, 2, 1, 0, -2]
+   234.82s | E1   | MOVE_START       |    10 | 13 / 13 | Moving UP from floor 10 -> 14 (eta=7.67s, queue=[14, 17, 19, 20, 2, 1, 0, -2])
+   235.79s | E2   | DOOR_CLOSED      |    11 |  3 / 20 | Doors closed; queue=[13, 16, 17, 19, 20]
+   235.79s | E2   | MOVE_START       |    11 |  3 / 20 | Moving UP from floor 11 -> 13 (eta=4.47s, queue=[13, 16, 17, 19, 20])
+   236.74s | E1   | FLOOR_PASS       |    11 | 13 / 13 | Passing floor 11 (heading to 14)
+   238.02s | E2   | FLOOR_PASS       |    12 |  3 / 20 | Passing floor 12 (heading to 13)
+   238.65s | E1   | FLOOR_PASS       |    12 | 13 / 13 | Passing floor 12 (heading to 14)
+   240.26s | E2   | ARRIVE           |    13 |  3 / 20 | Arrived at floor 13; opening doors (1.80s)
+   240.57s | E1   | FLOOR_PASS       |    13 | 13 / 13 | Passing floor 13 (heading to 14)
+   242.06s | E2   | DOOR_OPENED      |    13 |  3 / 20 | Doors fully open
+   242.06s | E2   | DROPOFF          |    13 |  3 / 20 | R56_retry1 exited (wait=47.15s, travel=40.08s, total=87.22s)
+   242.06s | E2   | PICKUP           |    13 |  3 / 20 | R76 boarded -> dst 0 (wait=36.45s)
+   242.06s | E2   | BOARDING         |    13 |  3 / 20 | 2 passenger movement(s), duration=1.47s
+   242.49s | E1   | ARRIVE           |    14 | 13 / 13 | Arrived at floor 14; opening doors (2.00s)
+   242.66s | E1   | ASSIGN           |    11 | 13 / 13 | R83 assigned (floor 11 -> 7)
+   242.90s | E1   | ASSIGN           |     9 | 13 / 13 | R84 assigned (floor 9 -> 7)
+   243.53s | E2   | DOOR_CLOSING     |    13 |  3 / 20 | Closing doors (2.20s)
+   244.49s | E1   | DOOR_OPENED      |    14 | 13 / 13 | Doors fully open
+   244.49s | E1   | DROPOFF          |    14 | 13 / 13 | R44 exited (wait=14.98s, travel=99.56s, total=114.54s)
+   244.49s | E1   | DROPOFF          |    14 | 13 / 13 | R52 exited (wait=8.60s, travel=89.65s, total=98.25s)
+   244.49s | E1   | PICKUP           |    14 | 12 / 13 | R23 boarded -> dst 4 (wait=181.09s)
+   244.49s | E1   | BOARDING         |    14 | 12 / 13 | 3 passenger movement(s), duration=2.75s
+   245.73s | E2   | DOOR_CLOSED      |    13 |  3 / 20 | Doors closed; queue=[16, 17, 19, 20, 0]
+   245.73s | E2   | MOVE_START       |    13 |  3 / 20 | Moving UP from floor 13 -> 16 (eta=5.48s, queue=[16, 17, 19, 20, 0])
+   247.23s | E1   | DOOR_CLOSING     |    14 | 12 / 13 | Closing doors (2.50s)
+   247.25s | E2   | ASSIGN           |     0 |  3 / 20 | R85 assigned (floor 0 -> 11)
+   247.56s | E2   | FLOOR_PASS       |    14 |  3 / 20 | Passing floor 14 (heading to 16)
+   248.20s | E1   | ASSIGN           |    17 | 12 / 13 | R86 assigned (floor 17 -> 6)
+   249.39s | E2   | FLOOR_PASS       |    15 |  3 / 20 | Passing floor 15 (heading to 16)
+   249.73s | E1   | DOOR_CLOSED      |    14 | 12 / 13 | Doors closed; queue=[15, 17, 19, 20, 13, 12, 11, 9, 6, 5, 4, 3, 2, 1, 0, -2]
+   249.73s | E1   | MOVE_START       |    14 | 12 / 13 | Moving UP from floor 14 -> 15 (eta=3.65s, queue=[15, 17, 19, 20, 13, 12, 11, 9, 6, 5, 4, 3, 2, 1, 0, -2])
+   251.21s | E2   | ARRIVE           |    16 |  3 / 20 | Arrived at floor 16; opening doors (1.80s)
+   253.01s | E2   | DOOR_OPENED      |    16 |  3 / 20 | Doors fully open
+   253.01s | E2   | DROPOFF          |    16 |  3 / 20 | R34 exited (wait=67.60s, travel=79.05s, total=146.65s)
+   253.01s | E2   | BOARDING         |    16 |  2 / 20 | 1 passenger movement(s), duration=1.05s
+   253.38s | E1   | ARRIVE           |    15 | 12 / 13 | Arrived at floor 15; opening doors (2.00s)
+   254.06s | E2   | DOOR_CLOSING     |    16 |  2 / 20 | Closing doors (2.20s)
+   254.90s | E1   | ASSIGN           |     0 | 12 / 13 | R87 assigned (floor 0 -> 15)
+   255.38s | E1   | DOOR_OPENED      |    15 | 12 / 13 | Doors fully open
+   255.38s | E1   | PICKUP           |    15 | 13 / 13 | R45 boarded -> dst 16 (wait=123.63s)
+   255.38s | E1   | FULL_RETRY       |    15 | 13 / 13 | R66 could not board (car full) -> re-issued as R66_retry1
+   255.38s | E1   | BOARDING         |    15 | 13 / 13 | 1 passenger movement(s), duration=1.06s
+   255.38s | E2   | ASSIGN           |    15 |  2 / 20 | R66_retry1 assigned (floor 15 -> 18)
+   256.26s | E2   | ASSIGN           |    13 |  2 / 20 | R88 assigned (floor 13 -> 0)
+   256.26s | E2   | DOOR_CLOSED      |    16 |  2 / 20 | Doors closed; queue=[17, 19, 20, 15, 13, 0]
+   256.26s | E2   | MOVE_START       |    16 |  2 / 20 | Moving UP from floor 16 -> 17 (eta=3.16s, queue=[17, 19, 20, 15, 13, 0])
+   256.44s | E1   | DOOR_CLOSING     |    15 | 13 / 13 | Closing doors (2.50s)
+   257.91s | E1   | ASSIGN           |    -2 | 13 / 13 | R89 assigned (floor -2 -> 0)
+   258.94s | E1   | DOOR_CLOSED      |    15 | 13 / 13 | Doors closed; queue=[16, 17, 19, 20, 4, 2, 1, 0, -2]
+   258.94s | E1   | MOVE_START       |    15 | 13 / 13 | Moving UP from floor 15 -> 16 (eta=3.65s, queue=[16, 17, 19, 20, 4, 2, 1, 0, -2])
+   259.09s | E1   | ASSIGN           |     0 | 13 / 13 | R90 assigned (floor 0 -> 5)
+   259.42s | E2   | ARRIVE           |    17 |  2 / 20 | Arrived at floor 17; opening doors (1.80s)
+   260.19s | E1   | ASSIGN           |     8 | 13 / 13 | R91 assigned (floor 8 -> 0)
+   261.22s | E2   | DOOR_OPENED      |    17 |  2 / 20 | Doors fully open
+   261.22s | E2   | PICKUP           |    17 |  3 / 20 | R73 boarded -> dst 18 (wait=62.11s)
+   261.22s | E2   | BOARDING         |    17 |  3 / 20 | 1 passenger movement(s), duration=1.09s
+   261.90s | E2   | ASSIGN           |    12 |  3 / 20 | R92 assigned (floor 12 -> 16)
+   262.19s | E1   | ASSIGN           |    15 | 13 / 13 | R93 assigned (floor 15 -> 4)
+   262.31s | E2   | DOOR_CLOSING     |    17 |  3 / 20 | Closing doors (2.20s)
+   262.59s | E1   | ARRIVE           |    16 | 13 / 13 | Arrived at floor 16; opening doors (2.00s)
+   264.51s | E2   | DOOR_CLOSED      |    17 |  3 / 20 | Doors closed; queue=[18, 19, 20, 15, 13, 12, 0]
+   264.51s | E2   | MOVE_START       |    17 |  3 / 20 | Moving UP from floor 17 -> 18 (eta=3.16s, queue=[18, 19, 20, 15, 13, 12, 0])
+   264.59s | E1   | DOOR_OPENED      |    16 | 13 / 13 | Doors fully open
+   264.59s | E1   | DROPOFF          |    16 | 13 / 13 | R45 exited (wait=123.63s, travel=9.21s, total=132.84s)
+   264.59s | E1   | BOARDING         |    16 | 12 / 13 | 1 passenger movement(s), duration=1.07s
+   265.66s | E1   | DOOR_CLOSING     |    16 | 12 / 13 | Closing doors (2.50s)
+   266.18s | E1   | ASSIGN           |     1 | 12 / 13 | R94 assigned (floor 1 -> 8)
+   266.73s | E1   | ASSIGN           |     0 | 12 / 13 | R95 assigned (floor 0 -> 1)
+   267.67s | E2   | ARRIVE           |    18 |  3 / 20 | Arrived at floor 18; opening doors (1.80s)
+   268.16s | E1   | DOOR_CLOSED      |    16 | 12 / 13 | Doors closed; queue=[17, 19, 20, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -2]
+   268.16s | E1   | MOVE_START       |    16 | 12 / 13 | Moving UP from floor 16 -> 17 (eta=3.65s, queue=[17, 19, 20, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -2])
+   269.47s | E2   | DOOR_OPENED      |    18 |  3 / 20 | Doors fully open
+   269.47s | E2   | DROPOFF          |    18 |  3 / 20 | R73 exited (wait=62.11s, travel=8.25s, total=70.36s)
+   269.47s | E2   | BOARDING         |    18 |  2 / 20 | 1 passenger movement(s), duration=1.01s
+   270.48s | E2   | DOOR_CLOSING     |    18 |  2 / 20 | Closing doors (2.20s)
+   271.50s | E2   | ASSIGN           |     0 |  2 / 20 | R96 assigned (floor 0 -> 20)
+   271.81s | E1   | ARRIVE           |    17 | 12 / 13 | Arrived at floor 17; opening doors (2.00s)
+   271.94s | E1   | ASSIGN           |     0 | 12 / 13 | R97 assigned (floor 0 -> 20)
+   272.23s | E1   | ASSIGN           |     6 | 12 / 13 | R98 assigned (floor 6 -> 20)
+   272.31s | E1   | ASSIGN           |     1 | 12 / 13 | R99 assigned (floor 1 -> 2)
+   272.68s | E2   | DOOR_CLOSED      |    18 |  2 / 20 | Doors closed; queue=[19, 20, 15, 13, 12, 0]
+   272.68s | E2   | MOVE_START       |    18 |  2 / 20 | Moving UP from floor 18 -> 19 (eta=3.16s, queue=[19, 20, 15, 13, 12, 0])
+   273.81s | E1   | DOOR_OPENED      |    17 | 12 / 13 | Doors fully open
+   273.81s | E1   | DROPOFF          |    17 | 12 / 13 | R41 exited (wait=12.68s, travel=142.01s, total=154.69s)
+   273.81s | E1   | PICKUP           |    17 | 12 / 13 | R29 boarded -> dst 1 (wait=187.75s)
+   273.81s | E1   | PICKUP           |    17 | 13 / 13 | R31 boarded -> dst 1 (wait=182.20s)
+   273.81s | E1   | FULL_RETRY       |    17 | 13 / 13 | R86 could not board (car full) -> re-issued as R86_retry1
+   273.81s | E1   | BOARDING         |    17 | 13 / 13 | 3 passenger movement(s), duration=3.75s
+   273.81s | E1   | ASSIGN           |    17 | 13 / 13 | R86_retry1 assigned (floor 17 -> 6)
+   274.63s | E1   | ASSIGN           |     2 | 13 / 13 | R100 assigned (floor 2 -> 0)
+   275.59s | E2   | ASSIGN           |    10 |  2 / 20 | R101 assigned (floor 10 -> 0)
+   275.85s | E2   | ARRIVE           |    19 |  2 / 20 | Arrived at floor 19; opening doors (1.80s)
+   277.56s | E1   | DOOR_CLOSING     |    17 | 13 / 13 | Closing doors (2.50s)
+   277.65s | E2   | DOOR_OPENED      |    19 |  2 / 20 | Doors fully open
+   277.65s | E2   | DROPOFF          |    19 |  2 / 20 | R58 exited (wait=36.52s, travel=75.66s, total=112.19s)
+   277.65s | E2   | PICKUP           |    19 |  2 / 20 | R63 boarded -> dst 17 (wait=96.93s)
+   277.65s | E2   | BOARDING         |    19 |  2 / 20 | 2 passenger movement(s), duration=2.40s
+   280.05s | E2   | DOOR_CLOSING     |    19 |  2 / 20 | Closing doors (2.20s)
+   280.06s | E1   | DOOR_CLOSED      |    17 | 13 / 13 | Doors closed; queue=[19, 20, 4, 2, 1, 0, -2]
+   280.06s | E1   | MOVE_START       |    17 | 13 / 13 | Moving UP from floor 17 -> 19 (eta=5.16s, queue=[19, 20, 4, 2, 1, 0, -2])
+   282.25s | E2   | DOOR_CLOSED      |    19 |  2 / 20 | Doors closed; queue=[20, 17, 15, 13, 12, 10, 0]
+   282.25s | E2   | MOVE_START       |    19 |  2 / 20 | Moving UP from floor 19 -> 20 (eta=3.16s, queue=[20, 17, 15, 13, 12, 10, 0])
+   282.65s | E1   | FLOOR_PASS       |    18 | 13 / 13 | Passing floor 18 (heading to 19)
+   285.23s | E1   | ARRIVE           |    19 | 13 / 13 | Arrived at floor 19; opening doors (2.00s)
+   285.41s | E2   | ARRIVE           |    20 |  2 / 20 | Arrived at floor 20; opening doors (1.80s)
+   285.59s | E1   | ASSIGN           |     0 | 13 / 13 | R102 assigned (floor 0 -> 8)
+   287.21s | E2   | DOOR_OPENED      |    20 |  2 / 20 | Doors fully open
+   287.21s | E2   | PICKUP           |    20 |  3 / 20 | R54 boarded -> dst 0 (wait=136.35s)
+   287.21s | E2   | PICKUP           |    20 |  4 / 20 | R64 boarded -> dst 0 (wait=101.66s)
+   287.21s | E2   | PICKUP           |    20 |  5 / 20 | R80 boarded -> dst 0 (wait=64.64s)
+   287.21s | E2   | BOARDING         |    20 |  5 / 20 | 3 passenger movement(s), duration=3.17s
+   287.23s | E1   | DOOR_OPENED      |    19 | 13 / 13 | Doors fully open
+   287.23s | E1   | DROPOFF          |    19 | 13 / 13 | R35 exited (wait=4.47s, travel=173.44s, total=177.92s)
+   287.23s | E1   | DROPOFF          |    19 | 13 / 13 | R49 exited (wait=5.15s, travel=142.30s, total=147.45s)
+   287.23s | E1   | DROPOFF          |    19 | 13 / 13 | R37 exited (wait=61.59s, travel=113.68s, total=175.27s)
+   287.23s | E1   | BOARDING         |    19 | 10 / 13 | 3 passenger movement(s), duration=4.38s
+   290.39s | E2   | DOOR_CLOSING     |    20 |  5 / 20 | Closing doors (2.20s)
+   291.61s | E1   | DOOR_CLOSING     |    19 | 10 / 13 | Closing doors (2.50s)
+   292.44s | E1   | ASSIGN           |    -1 | 10 / 13 | R103 assigned (floor -1 -> 5)
+   292.59s | E2   | DOOR_CLOSED      |    20 |  5 / 20 | Doors closed; queue=[17, 15, 13, 12, 10, 0]
+   292.59s | E2   | MOVE_START       |    20 |  5 / 20 | Moving DOWN from floor 20 -> 17 (eta=5.48s, queue=[17, 15, 13, 12, 10, 0])
+   293.67s | E1   | ASSIGN           |     4 | 10 / 13 | R104 assigned (floor 4 -> 8)
+   293.71s | E2   | ASSIGN           |     0 |  5 / 20 | R105 assigned (floor 0 -> 10)
+   294.11s | E1   | DOOR_CLOSED      |    19 | 10 / 13 | Doors closed; queue=[20, 17, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2]
+   294.11s | E1   | MOVE_START       |    19 | 10 / 13 | Moving UP from floor 19 -> 20 (eta=3.65s, queue=[20, 17, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2])
+   294.41s | E2   | FLOOR_PASS       |    19 |  5 / 20 | Passing floor 19 (heading to 17)
+   296.24s | E2   | FLOOR_PASS       |    18 |  5 / 20 | Passing floor 18 (heading to 17)
+   297.76s | E1   | ARRIVE           |    20 | 10 / 13 | Arrived at floor 20; opening doors (2.00s)
+   298.06s | E2   | ARRIVE           |    17 |  5 / 20 | Arrived at floor 17; opening doors (1.80s)
+   298.55s | E2   | ASSIGN           |     0 |  5 / 20 | R106 assigned (floor 0 -> 11)
+   299.76s | E1   | DOOR_OPENED      |    20 | 10 / 13 | Doors fully open
+   299.76s | E1   | DROPOFF          |    20 | 10 / 13 | R28 exited (wait=24.57s, travel=199.78s, total=224.35s)
+   299.76s | E1   | BOARDING         |    20 |  9 / 13 | 1 passenger movement(s), duration=0.78s
+   299.86s | E2   | DOOR_OPENED      |    17 |  5 / 20 | Doors fully open
+   299.86s | E2   | DROPOFF          |    17 |  5 / 20 | R63 exited (wait=96.93s, travel=22.22s, total=119.14s)
+   299.86s | E2   | BOARDING         |    17 |  4 / 20 | 1 passenger movement(s), duration=0.62s
+   300.48s | E2   | DOOR_CLOSING     |    17 |  4 / 20 | Closing doors (2.20s)
+   300.54s | E1   | DOOR_CLOSING     |    20 |  9 / 13 | Closing doors (2.50s)
+   300.70s | E1   | ASSIGN           |    16 |  9 / 13 | R107 assigned (floor 16 -> 3)
+   302.68s | E2   | DOOR_CLOSED      |    17 |  4 / 20 | Doors closed; queue=[15, 13, 12, 10, 0]
+   302.68s | E2   | MOVE_START       |    17 |  4 / 20 | Moving DOWN from floor 17 -> 15 (eta=4.47s, queue=[15, 13, 12, 10, 0])
+   303.04s | E1   | DOOR_CLOSED      |    20 |  9 / 13 | Doors closed; queue=[17, 16, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2]
+   303.04s | E1   | MOVE_START       |    20 |  9 / 13 | Moving DOWN from floor 20 -> 17 (eta=6.42s, queue=[17, 16, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2])
+   304.92s | E2   | FLOOR_PASS       |    16 |  4 / 20 | Passing floor 16 (heading to 15)
+   305.18s | E1   | FLOOR_PASS       |    19 |  9 / 13 | Passing floor 19 (heading to 17)
+   305.96s | E2   | ASSIGN           |     0 |  4 / 20 | R108 assigned (floor 0 -> 13)
+   307.16s | E2   | ARRIVE           |    15 |  4 / 20 | Arrived at floor 15; opening doors (1.80s)
+   307.32s | E1   | FLOOR_PASS       |    18 |  9 / 13 | Passing floor 18 (heading to 17)
+   308.51s | E1   | ASSIGN           |     2 |  9 / 13 | R109 assigned (floor 2 -> 0)
+   308.96s | E2   | DOOR_OPENED      |    15 |  4 / 20 | Doors fully open
+   308.96s | E2   | PICKUP           |    15 |  5 / 20 | R66_retry1 boarded -> dst 18 (wait=53.57s)
+   308.96s | E2   | BOARDING         |    15 |  5 / 20 | 1 passenger movement(s), duration=1.27s
+   309.46s | E1   | ARRIVE           |    17 |  9 / 13 | Arrived at floor 17; opening doors (2.00s)
+   310.23s | E2   | DOOR_CLOSING     |    15 |  5 / 20 | Closing doors (2.20s)
+   311.46s | E1   | DOOR_OPENED      |    17 |  9 / 13 | Doors fully open
+   311.46s | E1   | PICKUP           |    17 | 10 / 13 | R86_retry1 boarded -> dst 6 (wait=37.65s)
+   311.46s | E1   | BOARDING         |    17 | 10 / 13 | 1 passenger movement(s), duration=1.03s
+   311.91s | E2   | ASSIGN           |    14 |  5 / 20 | R110 assigned (floor 14 -> 0)
+   312.43s | E2   | DOOR_CLOSED      |    15 |  5 / 20 | Doors closed; queue=[14, 13, 12, 10, 0, 18]
+   312.43s | E2   | MOVE_START       |    15 |  5 / 20 | Moving DOWN from floor 15 -> 14 (eta=3.16s, queue=[14, 13, 12, 10, 0, 18])
+   312.49s | E1   | DOOR_CLOSING     |    17 | 10 / 13 | Closing doors (2.50s)
+   314.28s | E1   | ASSIGN           |     0 | 10 / 13 | R111 assigned (floor 0 -> 2)
+   314.64s | E1   | ASSIGN           |     0 | 10 / 13 | R112 assigned (floor 0 -> -1)
+   314.99s | E1   | DOOR_CLOSED      |    17 | 10 / 13 | Doors closed; queue=[16, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2]
+   314.99s | E1   | MOVE_START       |    17 | 10 / 13 | Moving DOWN from floor 17 -> 16 (eta=3.65s, queue=[16, 15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2])
+   315.59s | E2   | ARRIVE           |    14 |  5 / 20 | Arrived at floor 14; opening doors (1.80s)
+   317.23s | E1   | ASSIGN           |     3 | 10 / 13 | R113 assigned (floor 3 -> 17)
+   317.39s | E2   | DOOR_OPENED      |    14 |  5 / 20 | Doors fully open
+   317.39s | E2   | PICKUP           |    14 |  6 / 20 | R110 boarded -> dst 0 (wait=5.48s)
+   317.39s | E2   | BOARDING         |    14 |  6 / 20 | 1 passenger movement(s), duration=1.15s
+   318.54s | E2   | DOOR_CLOSING     |    14 |  6 / 20 | Closing doors (2.20s)
+   318.64s | E1   | ARRIVE           |    16 | 10 / 13 | Arrived at floor 16; opening doors (2.00s)
+   320.64s | E1   | DOOR_OPENED      |    16 | 10 / 13 | Doors fully open
+   320.64s | E1   | PICKUP           |    16 | 11 / 13 | R107 boarded -> dst 3 (wait=19.94s)
+   320.64s | E1   | BOARDING         |    16 | 11 / 13 | 1 passenger movement(s), duration=1.67s
+   320.74s | E2   | DOOR_CLOSED      |    14 |  6 / 20 | Doors closed; queue=[13, 12, 10, 0, 18]
+   320.74s | E2   | MOVE_START       |    14 |  6 / 20 | Moving DOWN from floor 14 -> 13 (eta=3.16s, queue=[13, 12, 10, 0, 18])
+   322.31s | E1   | DOOR_CLOSING     |    16 | 11 / 13 | Closing doors (2.50s)
+   323.81s | E1   | ASSIGN           |    18 | 11 / 13 | R114 assigned (floor 18 -> 1)
+   323.90s | E2   | ARRIVE           |    13 |  6 / 20 | Arrived at floor 13; opening doors (1.80s)
+   324.81s | E1   | DOOR_CLOSED      |    16 | 11 / 13 | Doors closed; queue=[15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2, 18]
+   324.81s | E1   | MOVE_START       |    16 | 11 / 13 | Moving DOWN from floor 16 -> 15 (eta=3.65s, queue=[15, 13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2, 18])
+   325.70s | E2   | DOOR_OPENED      |    13 |  6 / 20 | Doors fully open
+   325.70s | E2   | PICKUP           |    13 |  7 / 20 | R88 boarded -> dst 0 (wait=69.44s)
+   325.70s | E2   | BOARDING         |    13 |  7 / 20 | 1 passenger movement(s), duration=1.23s
+   326.68s | E1   | ASSIGN           |     2 | 11 / 13 | R115 assigned (floor 2 -> 14)
+   326.93s | E2   | DOOR_CLOSING     |    13 |  7 / 20 | Closing doors (2.20s)
+   328.09s | E1   | ASSIGN           |     6 | 11 / 13 | R116 assigned (floor 6 -> 0)
+   328.46s | E1   | ARRIVE           |    15 | 11 / 13 | Arrived at floor 15; opening doors (2.00s)
+   329.13s | E2   | DOOR_CLOSED      |    13 |  7 / 20 | Doors closed; queue=[12, 10, 0, 18]
+   329.13s | E2   | MOVE_START       |    13 |  7 / 20 | Moving DOWN from floor 13 -> 12 (eta=3.16s, queue=[12, 10, 0, 18])
+   330.46s | E1   | DOOR_OPENED      |    15 | 11 / 13 | Doors fully open
+   330.46s | E1   | PICKUP           |    15 | 12 / 13 | R93 boarded -> dst 4 (wait=68.27s)
+   330.46s | E1   | BOARDING         |    15 | 12 / 13 | 1 passenger movement(s), duration=1.14s
+   331.61s | E1   | DOOR_CLOSING     |    15 | 12 / 13 | Closing doors (2.50s)
+   332.29s | E2   | ARRIVE           |    12 |  7 / 20 | Arrived at floor 12; opening doors (1.80s)
+   334.09s | E2   | DOOR_OPENED      |    12 |  7 / 20 | Doors fully open
+   334.09s | E2   | PICKUP           |    12 |  8 / 20 | R92 boarded -> dst 16 (wait=72.19s)
+   334.09s | E2   | BOARDING         |    12 |  8 / 20 | 1 passenger movement(s), duration=0.55s
+   334.11s | E1   | DOOR_CLOSED      |    15 | 12 / 13 | Doors closed; queue=[13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2, 18]
+   334.11s | E1   | MOVE_START       |    15 | 12 / 13 | Moving DOWN from floor 15 -> 13 (eta=5.16s, queue=[13, 12, 11, 9, 8, 6, 5, 4, 3, 2, 1, 0, -1, -2, 18])
+   334.64s | E2   | DOOR_CLOSING     |    12 |  8 / 20 | Closing doors (2.20s)
+   334.91s | E2   | ASSIGN           |     0 |  8 / 20 | R117 assigned (floor 0 -> 13)
+   336.69s | E1   | FLOOR_PASS       |    14 | 12 / 13 | Passing floor 14 (heading to 13)
+   336.84s | E2   | DOOR_CLOSED      |    12 |  8 / 20 | Doors closed; queue=[10, 0, 16, 18]
+   336.84s | E2   | MOVE_START       |    12 |  8 / 20 | Moving DOWN from floor 12 -> 10 (eta=4.47s, queue=[10, 0, 16, 18])
+   339.08s | E2   | FLOOR_PASS       |    11 |  8 / 20 | Passing floor 11 (heading to 10)
+   339.27s | E1   | ARRIVE           |    13 | 12 / 13 | Arrived at floor 13; opening doors (2.00s)
+   340.14s | E1   | ASSIGN           |     3 | 12 / 13 | R118 assigned (floor 3 -> 20)
+   341.02s | E1   | ASSIGN           |     0 | 12 / 13 | R119 assigned (floor 0 -> 5)
+   341.27s | E1   | DOOR_OPENED      |    13 | 12 / 13 | Doors fully open
+   341.27s | E1   | PICKUP           |    13 | 13 / 13 | R30 boarded -> dst 8 (wait=251.57s)
+   341.27s | E1   | FULL_RETRY       |    13 | 13 / 13 | R74 could not board (car full) -> re-issued as R74_retry1
+   341.27s | E1   | BOARDING         |    13 | 13 / 13 | 1 passenger movement(s), duration=1.33s
+   341.27s | E1   | ASSIGN           |    13 | 13 / 13 | R74_retry1 assigned (floor 13 -> 9)
+   341.31s | E2   | ARRIVE           |    10 |  8 / 20 | Arrived at floor 10; opening doors (1.80s)
+   342.60s | E1   | DOOR_CLOSING     |    13 | 13 / 13 | Closing doors (2.50s)
+   343.11s | E2   | DOOR_OPENED      |    10 |  8 / 20 | Doors fully open
+   343.11s | E2   | PICKUP           |    10 |  9 / 20 | R101 boarded -> dst 0 (wait=67.52s)
+   343.11s | E2   | BOARDING         |    10 |  9 / 20 | 1 passenger movement(s), duration=1.13s
+   344.24s | E2   | DOOR_CLOSING     |    10 |  9 / 20 | Closing doors (2.20s)
+   345.10s | E1   | DOOR_CLOSED      |    13 | 13 / 13 | Doors closed; queue=[8, 6, 4, 3, 2, 1, 0, -2]
+   345.10s | E1   | MOVE_START       |    13 | 13 / 13 | Moving DOWN from floor 13 -> 8 (eta=8.92s, queue=[8, 6, 4, 3, 2, 1, 0, -2])
+   346.44s | E2   | DOOR_CLOSED      |    10 |  9 / 20 | Doors closed; queue=[0, 16, 18]
+   346.44s | E2   | MOVE_START       |    10 |  9 / 20 | Moving DOWN from floor 10 -> 0 (eta=11.33s, queue=[0, 16, 18])
+   346.89s | E1   | FLOOR_PASS       |    12 | 13 / 13 | Passing floor 12 (heading to 8)
+   347.58s | E2   | FLOOR_PASS       |     9 |  9 / 20 | Passing floor 9 (heading to 0)
+   348.67s | E1   | FLOOR_PASS       |    11 | 13 / 13 | Passing floor 11 (heading to 8)
+   348.71s | E2   | FLOOR_PASS       |     8 |  9 / 20 | Passing floor 8 (heading to 0)
+   349.84s | E2   | FLOOR_PASS       |     7 |  9 / 20 | Passing floor 7 (heading to 0)
+   350.45s | E1   | FLOOR_PASS       |    10 | 13 / 13 | Passing floor 10 (heading to 8)
+   350.58s | E1   | ASSIGN           |    11 | 13 / 13 | R120 assigned (floor 11 -> -1)
+   350.98s | E2   | FLOOR_PASS       |     6 |  9 / 20 | Passing floor 6 (heading to 0)
+   352.06s | E1   | ASSIGN           |    20 | 13 / 13 | R121 assigned (floor 20 -> -1)
+   352.11s | E2   | FLOOR_PASS       |     5 |  9 / 20 | Passing floor 5 (heading to 0)
+   352.24s | E1   | FLOOR_PASS       |     9 | 13 / 13 | Passing floor 9 (heading to 8)
+   353.24s | E2   | FLOOR_PASS       |     4 |  9 / 20 | Passing floor 4 (heading to 0)
+   354.02s | E1   | ARRIVE           |     8 | 13 / 13 | Arrived at floor 8; opening doors (2.00s)
+   354.38s | E2   | FLOOR_PASS       |     3 |  9 / 20 | Passing floor 3 (heading to 0)
+   354.55s | E1   | ASSIGN           |     0 | 13 / 13 | R122 assigned (floor 0 -> 4)
+   355.42s | E1   | ASSIGN           |     5 | 13 / 13 | R123 assigned (floor 5 -> 7)
+   355.51s | E2   | FLOOR_PASS       |     2 |  9 / 20 | Passing floor 2 (heading to 0)
+   356.02s | E1   | DOOR_OPENED      |     8 | 13 / 13 | Doors fully open
+   356.02s | E1   | DROPOFF          |     8 | 13 / 13 | R30 exited (wait=251.57s, travel=14.75s, total=266.32s)
+   356.02s | E1   | PICKUP           |     8 | 13 / 13 | R91 boarded -> dst 0 (wait=95.83s)
+   356.02s | E1   | BOARDING         |     8 | 13 / 13 | 2 passenger movement(s), duration=2.54s
+   356.64s | E2   | FLOOR_PASS       |     1 |  9 / 20 | Passing floor 1 (heading to 0)
+   357.78s | E2   | ARRIVE           |     0 |  9 / 20 | Arrived at floor 0; opening doors (1.80s)
+   358.56s | E1   | DOOR_CLOSING     |     8 | 13 / 13 | Closing doors (2.50s)
+   359.58s | E2   | DOOR_OPENED      |     0 |  9 / 20 | Doors fully open
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R76 exited (wait=36.45s, travel=117.52s, total=153.97s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R54 exited (wait=136.35s, travel=72.36s, total=208.72s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R64 exited (wait=101.66s, travel=72.36s, total=174.03s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R80 exited (wait=64.64s, travel=72.36s, total=137.01s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R110 exited (wait=5.48s, travel=42.19s, total=47.67s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R88 exited (wait=69.44s, travel=33.87s, total=103.32s)
+   359.58s | E2   | DROPOFF          |     0 |  9 / 20 | R101 exited (wait=67.52s, travel=16.46s, total=83.99s)
+   359.58s | E2   | PICKUP           |     0 |  3 / 20 | R85 boarded -> dst 11 (wait=112.33s)
+   359.58s | E2   | PICKUP           |     0 |  4 / 20 | R96 boarded -> dst 20 (wait=88.08s)
+   359.58s | E2   | PICKUP           |     0 |  5 / 20 | R105 boarded -> dst 10 (wait=65.87s)
+   359.58s | E2   | PICKUP           |     0 |  6 / 20 | R106 boarded -> dst 11 (wait=61.03s)
+   359.58s | E2   | PICKUP           |     0 |  7 / 20 | R108 boarded -> dst 13 (wait=53.62s)
+   359.58s | E2   | PICKUP           |     0 |  8 / 20 | R117 boarded -> dst 13 (wait=24.67s)
+   359.58s | E2   | BOARDING         |     0 |  8 / 20 | 13 passenger movement(s), duration=14.61s
+   360.45s | E1   | ASSIGN           |    12 | 13 / 13 | R124 assigned (floor 12 -> 7)
+   361.06s | E1   | DOOR_CLOSED      |     8 | 13 / 13 | Doors closed; queue=[6, 4, 3, 2, 1, 0, -2]
+   361.06s | E1   | MOVE_START       |     8 | 13 / 13 | Moving DOWN from floor 8 -> 6 (eta=5.16s, queue=[6, 4, 3, 2, 1, 0, -2])
+   363.59s | E2   | ASSIGN           |    12 |  8 / 20 | R125 assigned (floor 12 -> 16)
+   363.64s | E1   | FLOOR_PASS       |     7 | 13 / 13 | Passing floor 7 (heading to 6)
+   366.22s | E1   | ARRIVE           |     6 | 13 / 13 | Arrived at floor 6; opening doors (2.00s)
+   366.36s | E1   | ASSIGN           |     0 | 13 / 13 | R126 assigned (floor 0 -> 5)
+   368.22s | E1   | DOOR_OPENED      |     6 | 13 / 13 | Doors fully open
+   368.22s | E1   | DROPOFF          |     6 | 13 / 13 | R86_retry1 exited (wait=37.65s, travel=56.76s, total=94.41s)
+   368.22s | E1   | PICKUP           |     6 | 13 / 13 | R27 boarded -> dst 15 (wait=294.39s)
+   368.22s | E1   | FULL_RETRY       |     6 | 13 / 13 | R59 could not board (car full) -> re-issued as R59_retry1
+   368.22s | E1   | FULL_RETRY       |     6 | 13 / 13 | R98 could not board (car full) -> re-issued as R98_retry1
+   368.22s | E1   | FULL_RETRY       |     6 | 13 / 13 | R116 could not board (car full) -> re-issued as R116_retry1
+   368.22s | E1   | BOARDING         |     6 | 13 / 13 | 2 passenger movement(s), duration=2.29s
+   368.22s | E1   | ASSIGN           |     6 | 13 / 13 | R59_retry1 assigned (floor 6 -> 9)
+   368.22s | E1   | ASSIGN           |     6 | 13 / 13 | R98_retry1 assigned (floor 6 -> 20)
+   368.22s | E1   | ASSIGN           |     6 | 13 / 13 | R116_retry1 assigned (floor 6 -> 0)
+   368.32s | E1   | ASSIGN           |     1 | 13 / 13 | R127 assigned (floor 1 -> 0)
+   369.63s | E1   | ASSIGN           |     0 | 13 / 13 | R128 assigned (floor 0 -> 6)
+   370.51s | E1   | DOOR_CLOSING     |     6 | 13 / 13 | Closing doors (2.50s)
+   373.01s | E1   | DOOR_CLOSED      |     6 | 13 / 13 | Doors closed; queue=[4, 3, 2, 1, 0, -2, 15]
+   373.01s | E1   | MOVE_START       |     6 | 13 / 13 | Moving DOWN from floor 6 -> 4 (eta=5.16s, queue=[4, 3, 2, 1, 0, -2, 15])
+   373.53s | E1   | ASSIGN           |    -2 | 13 / 13 | R129 assigned (floor -2 -> 0)
+   374.19s | E2   | DOOR_CLOSING     |     0 |  8 / 20 | Closing doors (2.20s)
+   375.59s | E1   | FLOOR_PASS       |     5 | 13 / 13 | Passing floor 5 (heading to 4)
+   376.39s | E2   | DOOR_CLOSED      |     0 |  8 / 20 | Doors closed; queue=[10, 11, 12, 13, 16, 18, 20]
+   376.39s | E2   | MOVE_START       |     0 |  8 / 20 | Moving UP from floor 0 -> 10 (eta=11.33s, queue=[10, 11, 12, 13, 16, 18, 20])
+   377.52s | E2   | FLOOR_PASS       |     1 |  8 / 20 | Passing floor 1 (heading to 10)
+   378.18s | E1   | ARRIVE           |     4 | 13 / 13 | Arrived at floor 4; opening doors (2.00s)
+   378.66s | E2   | FLOOR_PASS       |     2 |  8 / 20 | Passing floor 2 (heading to 10)
+   379.17s | E1   | ASSIGN           |     3 | 13 / 13 | R130 assigned (floor 3 -> 7)
+   379.79s | E2   | FLOOR_PASS       |     3 |  8 / 20 | Passing floor 3 (heading to 10)
+   380.18s | E1   | DOOR_OPENED      |     4 | 13 / 13 | Doors fully open
+   380.18s | E1   | DROPOFF          |     4 | 13 / 13 | R23 exited (wait=181.09s, travel=135.69s, total=316.78s)
+   380.18s | E1   | DROPOFF          |     4 | 13 / 13 | R93 exited (wait=68.27s, travel=49.71s, total=117.99s)
+   380.18s | E1   | PICKUP           |     4 | 12 / 13 | R104 boarded -> dst 8 (wait=86.51s)
+   380.18s | E1   | BOARDING         |     4 | 12 / 13 | 3 passenger movement(s), duration=3.22s
+   380.38s | E1   | ASSIGN           |    -1 | 12 / 13 | R131 assigned (floor -1 -> 0)
+   380.92s | E2   | FLOOR_PASS       |     4 |  8 / 20 | Passing floor 4 (heading to 10)
+   382.06s | E2   | FLOOR_PASS       |     5 |  8 / 20 | Passing floor 5 (heading to 10)
+   383.19s | E2   | FLOOR_PASS       |     6 |  8 / 20 | Passing floor 6 (heading to 10)
+   383.39s | E1   | DOOR_CLOSING     |     4 | 12 / 13 | Closing doors (2.50s)
+   384.32s | E2   | FLOOR_PASS       |     7 |  8 / 20 | Passing floor 7 (heading to 10)
+   384.52s | E2   | ASSIGN           |    19 |  8 / 20 | R132 assigned (floor 19 -> 0)
+   385.46s | E2   | FLOOR_PASS       |     8 |  8 / 20 | Passing floor 8 (heading to 10)
+   385.89s | E1   | DOOR_CLOSED      |     4 | 12 / 13 | Doors closed; queue=[3, 2, 1, 0, -1, -2, 5, 6, 8, 9, 11, 12, 13, 15, 18, 20]
+   385.89s | E1   | MOVE_START       |     4 | 12 / 13 | Moving DOWN from floor 4 -> 3 (eta=3.65s, queue=[3, 2, 1, 0, -1, -2, 5, 6, 8, 9, 11, 12, 13, 15, 18, 20])
+   386.59s | E2   | FLOOR_PASS       |     9 |  8 / 20 | Passing floor 9 (heading to 10)
+   387.72s | E2   | ARRIVE           |    10 |  8 / 20 | Arrived at floor 10; opening doors (1.80s)
+   388.30s | E1   | ASSIGN           |     0 | 12 / 13 | R133 assigned (floor 0 -> 12)
+   389.52s | E2   | DOOR_OPENED      |    10 |  8 / 20 | Doors fully open
+   389.52s | E2   | DROPOFF          |    10 |  8 / 20 | R105 exited (wait=65.87s, travel=29.95s, total=95.81s)
+   389.52s | E2   | BOARDING         |    10 |  7 / 20 | 1 passenger movement(s), duration=1.30s
+   389.54s | E1   | ARRIVE           |     3 | 12 / 13 | Arrived at floor 3; opening doors (2.00s)
+   390.37s | E1   | ASSIGN           |     0 | 12 / 13 | R134 assigned (floor 0 -> -1)
+   390.82s | E2   | DOOR_CLOSING     |    10 |  7 / 20 | Closing doors (2.20s)
+   391.54s | E1   | DOOR_OPENED      |     3 | 12 / 13 | Doors fully open
+   391.54s | E1   | DROPOFF          |     3 | 12 / 13 | R107 exited (wait=19.94s, travel=70.90s, total=90.84s)
+   391.54s | E1   | PICKUP           |     3 | 12 / 13 | R79 boarded -> dst 0 (wait=173.26s)
+   391.54s | E1   | PICKUP           |     3 | 13 / 13 | R113 boarded -> dst 17 (wait=74.31s)
+   391.54s | E1   | FULL_RETRY       |     3 | 13 / 13 | R118 could not board (car full) -> re-issued as R118_retry1
+   391.54s | E1   | FULL_RETRY       |     3 | 13 / 13 | R130 could not board (car full) -> re-issued as R130_retry1
+   391.54s | E1   | BOARDING         |     3 | 13 / 13 | 3 passenger movement(s), duration=3.58s
+   391.54s | E1   | ASSIGN           |     3 | 13 / 13 | R118_retry1 assigned (floor 3 -> 20)
+   391.54s | E1   | ASSIGN           |     3 | 13 / 13 | R130_retry1 assigned (floor 3 -> 7)
+   393.02s | E2   | DOOR_CLOSED      |    10 |  7 / 20 | Doors closed; queue=[11, 12, 13, 16, 18, 19, 20]
+   393.02s | E2   | MOVE_START       |    10 |  7 / 20 | Moving UP from floor 10 -> 11 (eta=3.16s, queue=[11, 12, 13, 16, 18, 19, 20])
+   394.73s | E2   | ASSIGN           |    19 |  7 / 20 | R135 assigned (floor 19 -> 18)
+   395.13s | E1   | DOOR_CLOSING     |     3 | 13 / 13 | Closing doors (2.50s)
+   396.11s | E2   | ASSIGN           |    19 |  7 / 20 | R136 assigned (floor 19 -> 0)
+   396.18s | E2   | ARRIVE           |    11 |  7 / 20 | Arrived at floor 11; opening doors (1.80s)
+   397.63s | E1   | DOOR_CLOSED      |     3 | 13 / 13 | Doors closed; queue=[2, 1, 0, -2, 8, 15, 17]
+   397.63s | E1   | MOVE_START       |     3 | 13 / 13 | Moving DOWN from floor 3 -> 2 (eta=3.65s, queue=[2, 1, 0, -2, 8, 15, 17])
+   397.98s | E2   | DOOR_OPENED      |    11 |  7 / 20 | Doors fully open
+   397.98s | E2   | DROPOFF          |    11 |  7 / 20 | R85 exited (wait=112.33s, travel=38.41s, total=150.73s)
+   397.98s | E2   | DROPOFF          |    11 |  7 / 20 | R106 exited (wait=61.03s, travel=38.41s, total=99.43s)
+   397.98s | E2   | BOARDING         |    11 |  5 / 20 | 2 passenger movement(s), duration=2.10s
+   400.08s | E2   | DOOR_CLOSING     |    11 |  5 / 20 | Closing doors (2.20s)
+   401.28s | E1   | ARRIVE           |     2 | 13 / 13 | Arrived at floor 2; opening doors (2.00s)
+   401.90s | E2   | ASSIGN           |    14 |  5 / 20 | R137 assigned (floor 14 -> 0)
+   402.28s | E2   | DOOR_CLOSED      |    11 |  5 / 20 | Doors closed; queue=[12, 13, 14, 16, 18, 19, 20]
+   402.28s | E2   | MOVE_START       |    11 |  5 / 20 | Moving UP from floor 11 -> 12 (eta=3.16s, queue=[12, 13, 14, 16, 18, 19, 20])
+   403.28s | E1   | DOOR_OPENED      |     2 | 13 / 13 | Doors fully open
+   403.28s | E1   | DROPOFF          |     2 | 13 / 13 | R39 exited (wait=114.47s, travel=173.42s, total=287.88s)
+   403.28s | E1   | PICKUP           |     2 | 13 / 13 | R75 boarded -> dst 0 (wait=199.14s)
+   403.28s | E1   | FULL_RETRY       |     2 | 13 / 13 | R100 could not board (car full) -> re-issued as R100_retry1
+   403.28s | E1   | FULL_RETRY       |     2 | 13 / 13 | R109 could not board (car full) -> re-issued as R109_retry1
+   403.28s | E1   | FULL_RETRY       |     2 | 13 / 13 | R115 could not board (car full) -> re-issued as R115_retry1
+   403.28s | E1   | BOARDING         |     2 | 13 / 13 | 2 passenger movement(s), duration=2.19s
+   403.28s | E1   | ASSIGN           |     2 | 13 / 13 | R100_retry1 assigned (floor 2 -> 0)
+   403.28s | E1   | ASSIGN           |     2 | 13 / 13 | R109_retry1 assigned (floor 2 -> 0)
+   403.28s | E1   | ASSIGN           |     2 | 13 / 13 | R115_retry1 assigned (floor 2 -> 14)
+   405.38s | E1   | ASSIGN           |     0 | 13 / 13 | R138 assigned (floor 0 -> -1)
+   405.44s | E2   | ARRIVE           |    12 |  5 / 20 | Arrived at floor 12; opening doors (1.80s)
+   405.47s | E1   | DOOR_CLOSING     |     2 | 13 / 13 | Closing doors (2.50s)
+   405.89s | E2   | ASSIGN           |    14 |  5 / 20 | R139 assigned (floor 14 -> 11)
+   407.24s | E2   | DOOR_OPENED      |    12 |  5 / 20 | Doors fully open
+   407.24s | E2   | PICKUP           |    12 |  6 / 20 | R125 boarded -> dst 16 (wait=43.65s)
+   407.24s | E2   | BOARDING         |    12 |  6 / 20 | 1 passenger movement(s), duration=1.07s
+   407.97s | E1   | DOOR_CLOSED      |     2 | 13 / 13 | Doors closed; queue=[1, 0, -2, 8, 15, 17]
+   407.97s | E1   | MOVE_START       |     2 | 13 / 13 | Moving DOWN from floor 2 -> 1 (eta=3.65s, queue=[1, 0, -2, 8, 15, 17])
+   408.32s | E2   | DOOR_CLOSING     |    12 |  6 / 20 | Closing doors (2.20s)
+   410.52s | E2   | DOOR_CLOSED      |    12 |  6 / 20 | Doors closed; queue=[13, 14, 16, 18, 19, 20]
+   410.52s | E2   | MOVE_START       |    12 |  6 / 20 | Moving UP from floor 12 -> 13 (eta=3.16s, queue=[13, 14, 16, 18, 19, 20])
+   410.59s | E2   | ASSIGN           |     0 |  6 / 20 | R140 assigned (floor 0 -> 20)
+   411.62s | E1   | ARRIVE           |     1 | 13 / 13 | Arrived at floor 1; opening doors (2.00s)
+   413.62s | E1   | DOOR_OPENED      |     1 | 13 / 13 | Doors fully open
+   413.62s | E1   | DROPOFF          |     1 | 13 / 13 | R26 exited (wait=127.55s, travel=217.21s, total=344.76s)
+   413.62s | E1   | DROPOFF          |     1 | 13 / 13 | R29 exited (wait=187.75s, travel=139.81s, total=327.56s)
+   413.62s | E1   | DROPOFF          |     1 | 13 / 13 | R31 exited (wait=182.20s, travel=139.81s, total=322.01s)
+   413.62s | E1   | PICKUP           |     1 | 11 / 13 | R77 boarded -> dst -2 (wait=199.79s)
+   413.62s | E1   | PICKUP           |     1 | 12 / 13 | R94 boarded -> dst 8 (wait=147.44s)
+   413.62s | E1   | PICKUP           |     1 | 13 / 13 | R99 boarded -> dst 2 (wait=141.31s)
+   413.62s | E1   | FULL_RETRY       |     1 | 13 / 13 | R127 could not board (car full) -> re-issued as R127_retry1
+   413.62s | E1   | BOARDING         |     1 | 13 / 13 | 6 passenger movement(s), duration=8.20s
+   413.62s | E1   | ASSIGN           |     1 | 13 / 13 | R127_retry1 assigned (floor 1 -> 0)
+   413.68s | E2   | ARRIVE           |    13 |  6 / 20 | Arrived at floor 13; opening doors (1.80s)
+   414.36s | E1   | ASSIGN           |     4 | 13 / 13 | R141 assigned (floor 4 -> 2)
+   415.48s | E2   | DOOR_OPENED      |    13 |  6 / 20 | Doors fully open
+   415.48s | E2   | DROPOFF          |    13 |  6 / 20 | R108 exited (wait=53.62s, travel=55.90s, total=109.52s)
+   415.48s | E2   | DROPOFF          |    13 |  6 / 20 | R117 exited (wait=24.67s, travel=55.90s, total=80.57s)
+   415.48s | E2   | BOARDING         |    13 |  4 / 20 | 2 passenger movement(s), duration=2.36s
+   417.84s | E2   | DOOR_CLOSING     |    13 |  4 / 20 | Closing doors (2.20s)
+   418.98s | E1   | ASSIGN           |     0 | 13 / 13 | R142 assigned (floor 0 -> 3)
+   420.04s | E2   | DOOR_CLOSED      |    13 |  4 / 20 | Doors closed; queue=[14, 16, 18, 19, 20, 0]
+   420.04s | E2   | MOVE_START       |    13 |  4 / 20 | Moving UP from floor 13 -> 14 (eta=3.16s, queue=[14, 16, 18, 19, 20, 0])
+   421.81s | E1   | DOOR_CLOSING     |     1 | 13 / 13 | Closing doors (2.50s)
+   423.20s | E2   | ARRIVE           |    14 |  4 / 20 | Arrived at floor 14; opening doors (1.80s)
+   424.04s | E1   | ASSIGN           |     0 | 13 / 13 | R143 assigned (floor 0 -> 7)
+   424.31s | E1   | DOOR_CLOSED      |     1 | 13 / 13 | Doors closed; queue=[0, -2, 2, 8, 15, 17]
+   424.31s | E1   | MOVE_START       |     1 | 13 / 13 | Moving DOWN from floor 1 -> 0 (eta=3.65s, queue=[0, -2, 2, 8, 15, 17])
+   425.00s | E2   | DOOR_OPENED      |    14 |  4 / 20 | Doors fully open
+   425.00s | E2   | PICKUP           |    14 |  5 / 20 | R137 boarded -> dst 0 (wait=23.10s)
+   425.00s | E2   | PICKUP           |    14 |  6 / 20 | R139 boarded -> dst 11 (wait=19.11s)
+   425.00s | E2   | BOARDING         |    14 |  6 / 20 | 2 passenger movement(s), duration=1.40s
+   426.40s | E2   | DOOR_CLOSING     |    14 |  6 / 20 | Closing doors (2.20s)
+   427.96s | E1   | ARRIVE           |     0 | 13 / 13 | Arrived at floor 0; opening doors (2.00s)
+   428.60s | E2   | DOOR_CLOSED      |    14 |  6 / 20 | Doors closed; queue=[16, 18, 19, 20, 11, 0]
+   428.60s | E2   | MOVE_START       |    14 |  6 / 20 | Moving UP from floor 14 -> 16 (eta=4.47s, queue=[16, 18, 19, 20, 11, 0])
+   429.57s | E2   | ASSIGN           |    10 |  6 / 20 | R144 assigned (floor 10 -> 0)
+   429.96s | E1   | DOOR_OPENED      |     0 | 13 / 13 | Doors fully open
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R61 exited (wait=11.38s, travel=245.48s, total=256.86s)
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R47 exited (wait=63.06s, travel=233.56s, total=296.61s)
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R21 exited (wait=162.05s, travel=209.52s, total=371.56s)
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R91 exited (wait=95.83s, travel=73.95s, total=169.77s)
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R79 exited (wait=173.26s, travel=38.42s, total=211.68s)
+   429.96s | E1   | DROPOFF          |     0 | 13 / 13 | R75 exited (wait=199.14s, travel=26.68s, total=225.82s)
+   429.96s | E1   | PICKUP           |     0 |  8 / 13 | R57 boarded -> dst 9 (wait=269.28s)
+   429.96s | E1   | PICKUP           |     0 |  9 / 13 | R62 boarded -> dst 4 (wait=249.88s)
+   429.96s | E1   | PICKUP           |     0 | 10 / 13 | R67 boarded -> dst -1 (wait=238.65s)
+   429.96s | E1   | PICKUP           |     0 | 11 / 13 | R68 boarded -> dst 8 (wait=236.38s)
+   429.96s | E1   | PICKUP           |     0 | 12 / 13 | R82 boarded -> dst -2 (wait=198.18s)
+   429.96s | E1   | PICKUP           |     0 | 13 / 13 | R87 boarded -> dst 15 (wait=175.06s)
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R90 could not board (car full) -> re-issued as R90_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R95 could not board (car full) -> re-issued as R95_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R97 could not board (car full) -> re-issued as R97_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R102 could not board (car full) -> re-issued as R102_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R111 could not board (car full) -> re-issued as R111_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R112 could not board (car full) -> re-issued as R112_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R119 could not board (car full) -> re-issued as R119_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R122 could not board (car full) -> re-issued as R122_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R126 could not board (car full) -> re-issued as R126_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R128 could not board (car full) -> re-issued as R128_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R133 could not board (car full) -> re-issued as R133_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R134 could not board (car full) -> re-issued as R134_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R138 could not board (car full) -> re-issued as R138_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R142 could not board (car full) -> re-issued as R142_retry1
+   429.96s | E1   | FULL_RETRY       |     0 | 13 / 13 | R143 could not board (car full) -> re-issued as R143_retry1
+   429.96s | E1   | BOARDING         |     0 | 13 / 13 | 12 passenger movement(s), duration=15.46s
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R90_retry1 assigned (floor 0 -> 5)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R95_retry1 assigned (floor 0 -> 1)
+   429.96s | E2   | ASSIGN           |     0 |  6 / 20 | R97_retry1 assigned (floor 0 -> 20)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R102_retry1 assigned (floor 0 -> 8)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R111_retry1 assigned (floor 0 -> 2)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R112_retry1 assigned (floor 0 -> -1)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R119_retry1 assigned (floor 0 -> 5)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R122_retry1 assigned (floor 0 -> 4)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R126_retry1 assigned (floor 0 -> 5)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R128_retry1 assigned (floor 0 -> 6)
+   429.96s | E2   | ASSIGN           |     0 |  6 / 20 | R133_retry1 assigned (floor 0 -> 12)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R134_retry1 assigned (floor 0 -> -1)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R138_retry1 assigned (floor 0 -> -1)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R142_retry1 assigned (floor 0 -> 3)
+   429.96s | E1   | ASSIGN           |     0 | 13 / 13 | R143_retry1 assigned (floor 0 -> 7)
+   430.84s | E2   | FLOOR_PASS       |    15 |  6 / 20 | Passing floor 15 (heading to 16)
+   433.07s | E2   | ARRIVE           |    16 |  6 / 20 | Arrived at floor 16; opening doors (1.80s)
+   434.87s | E2   | DOOR_OPENED      |    16 |  6 / 20 | Doors fully open
+   434.87s | E2   | DROPOFF          |    16 |  6 / 20 | R92 exited (wait=72.19s, travel=100.78s, total=172.97s)
+   434.87s | E2   | DROPOFF          |    16 |  6 / 20 | R125 exited (wait=43.65s, travel=27.63s, total=71.28s)
+   434.87s | E2   | BOARDING         |    16 |  4 / 20 | 2 passenger movement(s), duration=2.56s
+   437.43s | E2   | DOOR_CLOSING     |    16 |  4 / 20 | Closing doors (2.20s)
+   439.63s | E2   | DOOR_CLOSED      |    16 |  4 / 20 | Doors closed; queue=[18, 19, 20, 11, 10, 0]
+   439.63s | E2   | MOVE_START       |    16 |  4 / 20 | Moving UP from floor 16 -> 18 (eta=4.47s, queue=[18, 19, 20, 11, 10, 0])
+   441.82s | E1   | ASSIGN           |     9 | 13 / 13 | R145 assigned (floor 9 -> 0)
+   441.87s | E2   | FLOOR_PASS       |    17 |  4 / 20 | Passing floor 17 (heading to 18)
+   442.22s | E1   | ASSIGN           |     7 | 13 / 13 | R146 assigned (floor 7 -> 6)
+   444.10s | E2   | ARRIVE           |    18 |  4 / 20 | Arrived at floor 18; opening doors (1.80s)
+   445.00s | E2   | ASSIGN           |    14 |  4 / 20 | R147 assigned (floor 14 -> 20)
+   445.42s | E1   | DOOR_CLOSING     |     0 | 13 / 13 | Closing doors (2.50s)
+   445.90s | E2   | DOOR_OPENED      |    18 |  4 / 20 | Doors fully open
+   445.90s | E2   | DROPOFF          |    18 |  4 / 20 | R66_retry1 exited (wait=53.57s, travel=136.95s, total=190.52s)
+   445.90s | E2   | BOARDING         |    18 |  3 / 20 | 1 passenger movement(s), duration=1.27s
+   447.18s | E2   | DOOR_CLOSING     |    18 |  3 / 20 | Closing doors (2.20s)
+   447.29s | E2   | ASSIGN           |     0 |  3 / 20 | R148 assigned (floor 0 -> 11)
+   447.77s | E1   | ASSIGN           |     0 | 13 / 13 | R149 assigned (floor 0 -> 1)
+   447.92s | E1   | DOOR_CLOSED      |     0 | 13 / 13 | Doors closed; queue=[-1, -2, 2, 4, 8, 9, 15, 17]
+   447.92s | E1   | MOVE_START       |     0 | 13 / 13 | Moving DOWN from floor 0 -> -1 (eta=3.65s, queue=[-1, -2, 2, 4, 8, 9, 15, 17])
+   449.38s | E2   | DOOR_CLOSED      |    18 |  3 / 20 | Doors closed; queue=[19, 20, 14, 11, 10, 0]
+   449.38s | E2   | MOVE_START       |    18 |  3 / 20 | Moving UP from floor 18 -> 19 (eta=3.16s, queue=[19, 20, 14, 11, 10, 0])
+   450.00s | E1   | ASSIGN           |     8 | 13 / 13 | R150 assigned (floor 8 -> 0)
+   451.57s | E1   | ARRIVE           |    -1 | 13 / 13 | Arrived at floor -1; opening doors (2.00s)
+   452.54s | E2   | ARRIVE           |    19 |  3 / 20 | Arrived at floor 19; opening doors (1.80s)
+   453.57s | E1   | DOOR_OPENED      |    -1 | 13 / 13 | Doors fully open
+   453.57s | E1   | DROPOFF          |    -1 | 13 / 13 | R67 exited (wait=238.65s, travel=23.61s, total=262.26s)
+   453.57s | E1   | PICKUP           |    -1 | 13 / 13 | R103 boarded -> dst 5 (wait=161.13s)
+   453.57s | E1   | FULL_RETRY       |    -1 | 13 / 13 | R131 could not board (car full) -> re-issued as R131_retry1
+   453.57s | E1   | BOARDING         |    -1 | 13 / 13 | 2 passenger movement(s), duration=2.95s
+   453.57s | E1   | ASSIGN           |    -1 | 13 / 13 | R131_retry1 assigned (floor -1 -> 0)
+   454.34s | E2   | DOOR_OPENED      |    19 |  3 / 20 | Doors fully open
+   454.34s | E2   | PICKUP           |    19 |  4 / 20 | R132 boarded -> dst 0 (wait=69.82s)
+   454.34s | E2   | PICKUP           |    19 |  5 / 20 | R135 boarded -> dst 18 (wait=59.61s)
+   454.34s | E2   | PICKUP           |    19 |  6 / 20 | R136 boarded -> dst 0 (wait=58.23s)
+   454.34s | E2   | BOARDING         |    19 |  6 / 20 | 3 passenger movement(s), duration=2.84s
+   456.53s | E1   | DOOR_CLOSING     |    -1 | 13 / 13 | Closing doors (2.50s)
+   457.18s | E2   | DOOR_CLOSING     |    19 |  6 / 20 | Closing doors (2.20s)
+   459.03s | E1   | DOOR_CLOSED      |    -1 | 13 / 13 | Doors closed; queue=[-2, 2, 4, 5, 8, 9, 15, 17]
+   459.03s | E1   | MOVE_START       |    -1 | 13 / 13 | Moving DOWN from floor -1 -> -2 (eta=3.65s, queue=[-2, 2, 4, 5, 8, 9, 15, 17])
+   459.38s | E2   | DOOR_CLOSED      |    19 |  6 / 20 | Doors closed; queue=[20, 18, 14, 11, 10, 0]
+   459.38s | E2   | MOVE_START       |    19 |  6 / 20 | Moving UP from floor 19 -> 20 (eta=3.16s, queue=[20, 18, 14, 11, 10, 0])
+   462.54s | E2   | ARRIVE           |    20 |  6 / 20 | Arrived at floor 20; opening doors (1.80s)
+   462.68s | E1   | ARRIVE           |    -2 | 13 / 13 | Arrived at floor -2; opening doors (2.00s)
+   464.34s | E2   | DOOR_OPENED      |    20 |  6 / 20 | Doors fully open
+   464.34s | E2   | DROPOFF          |    20 |  6 / 20 | R96 exited (wait=88.08s, travel=104.77s, total=192.84s)
+   464.34s | E2   | BOARDING         |    20 |  5 / 20 | 1 passenger movement(s), duration=0.74s
+   464.68s | E1   | DOOR_OPENED      |    -2 | 13 / 13 | Doors fully open
+   464.68s | E1   | DROPOFF          |    -2 | 13 / 13 | R40 exited (wait=27.66s, travel=319.75s, total=347.41s)
+   464.68s | E1   | DROPOFF          |    -2 | 13 / 13 | R77 exited (wait=199.79s, travel=51.06s, total=250.85s)
+   464.68s | E1   | DROPOFF          |    -2 | 13 / 13 | R82 exited (wait=198.18s, travel=34.71s, total=232.90s)
+   464.68s | E1   | PICKUP           |    -2 | 11 / 13 | R51 boarded -> dst 0 (wait=321.36s)
+   464.68s | E1   | PICKUP           |    -2 | 12 / 13 | R60 boarded -> dst 0 (wait=295.06s)
+   464.68s | E1   | PICKUP           |    -2 | 13 / 13 | R69 boarded -> dst 12 (wait=268.16s)
+   464.68s | E1   | FULL_RETRY       |    -2 | 13 / 13 | R81 could not board (car full) -> re-issued as R81_retry1
+   464.68s | E1   | FULL_RETRY       |    -2 | 13 / 13 | R89 could not board (car full) -> re-issued as R89_retry1
+   464.68s | E1   | FULL_RETRY       |    -2 | 13 / 13 | R129 could not board (car full) -> re-issued as R129_retry1
+   464.68s | E1   | BOARDING         |    -2 | 13 / 13 | 6 passenger movement(s), duration=8.36s
+   464.68s | E1   | ASSIGN           |    -2 | 13 / 13 | R81_retry1 assigned (floor -2 -> 7)
+   464.68s | E1   | ASSIGN           |    -2 | 13 / 13 | R89_retry1 assigned (floor -2 -> 0)
+   464.68s | E1   | ASSIGN           |    -2 | 13 / 13 | R129_retry1 assigned (floor -2 -> 0)
+   465.08s | E2   | DOOR_CLOSING     |    20 |  5 / 20 | Closing doors (2.20s)
+   467.28s | E2   | DOOR_CLOSED      |    20 |  5 / 20 | Doors closed; queue=[18, 14, 11, 10, 0]
+   467.28s | E2   | MOVE_START       |    20 |  5 / 20 | Moving DOWN from floor 20 -> 18 (eta=4.47s, queue=[18, 14, 11, 10, 0])
+   469.52s | E2   | FLOOR_PASS       |    19 |  5 / 20 | Passing floor 19 (heading to 18)
+   471.75s | E2   | ARRIVE           |    18 |  5 / 20 | Arrived at floor 18; opening doors (1.80s)
+   473.04s | E1   | DOOR_CLOSING     |    -2 | 13 / 13 | Closing doors (2.50s)
+   473.55s | E2   | DOOR_OPENED      |    18 |  5 / 20 | Doors fully open
+   473.55s | E2   | DROPOFF          |    18 |  5 / 20 | R135 exited (wait=59.61s, travel=19.21s, total=78.82s)
+   473.55s | E2   | BOARDING         |    18 |  4 / 20 | 1 passenger movement(s), duration=1.02s
+   474.57s | E2   | DOOR_CLOSING     |    18 |  4 / 20 | Closing doors (2.20s)
+   475.54s | E1   | DOOR_CLOSED      |    -2 | 13 / 13 | Doors closed; queue=[0, 2, 4, 5, 8, 9, 12, 15, 17]
+   475.54s | E1   | MOVE_START       |    -2 | 13 / 13 | Moving UP from floor -2 -> 0 (eta=5.16s, queue=[0, 2, 4, 5, 8, 9, 12, 15, 17])
+   476.77s | E2   | DOOR_CLOSED      |    18 |  4 / 20 | Doors closed; queue=[14, 11, 10, 0]
+   476.77s | E2   | MOVE_START       |    18 |  4 / 20 | Moving DOWN from floor 18 -> 14 (eta=6.33s, queue=[14, 11, 10, 0])
+   478.12s | E1   | FLOOR_PASS       |    -1 | 13 / 13 | Passing floor -1 (heading to 0)
+   478.36s | E2   | FLOOR_PASS       |    17 |  4 / 20 | Passing floor 17 (heading to 14)
+   479.94s | E2   | FLOOR_PASS       |    16 |  4 / 20 | Passing floor 16 (heading to 14)
+   480.70s | E1   | ARRIVE           |     0 | 13 / 13 | Arrived at floor 0; opening doors (2.00s)
+   481.52s | E2   | FLOOR_PASS       |    15 |  4 / 20 | Passing floor 15 (heading to 14)
+   482.70s | E1   | DOOR_OPENED      |     0 | 13 / 13 | Doors fully open
+   482.70s | E1   | DROPOFF          |     0 | 13 / 13 | R51 exited (wait=321.36s, travel=18.03s, total=339.38s)
+   482.70s | E1   | DROPOFF          |     0 | 13 / 13 | R60 exited (wait=295.06s, travel=18.03s, total=313.08s)
+   482.70s | E1   | PICKUP           |     0 | 12 / 13 | R90_retry1 boarded -> dst 5 (wait=52.74s)
+   482.70s | E1   | PICKUP           |     0 | 13 / 13 | R95_retry1 boarded -> dst 1 (wait=52.74s)
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R102_retry1 could not board (car full) -> re-issued as R102_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R111_retry1 could not board (car full) -> re-issued as R111_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R112_retry1 could not board (car full) -> re-issued as R112_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R119_retry1 could not board (car full) -> re-issued as R119_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R122_retry1 could not board (car full) -> re-issued as R122_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R126_retry1 could not board (car full) -> re-issued as R126_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R128_retry1 could not board (car full) -> re-issued as R128_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R134_retry1 could not board (car full) -> re-issued as R134_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R138_retry1 could not board (car full) -> re-issued as R138_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R142_retry1 could not board (car full) -> re-issued as R142_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R143_retry1 could not board (car full) -> re-issued as R143_retry2
+   482.70s | E1   | FULL_RETRY       |     0 | 13 / 13 | R149 could not board (car full) -> re-issued as R149_retry1
+   482.70s | E1   | BOARDING         |     0 | 13 / 13 | 4 passenger movement(s), duration=4.91s
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R102_retry2 assigned (floor 0 -> 8)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R111_retry2 assigned (floor 0 -> 2)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R112_retry2 assigned (floor 0 -> -1)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R119_retry2 assigned (floor 0 -> 5)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R122_retry2 assigned (floor 0 -> 4)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R126_retry2 assigned (floor 0 -> 5)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R128_retry2 assigned (floor 0 -> 6)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R134_retry2 assigned (floor 0 -> -1)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R138_retry2 assigned (floor 0 -> -1)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R142_retry2 assigned (floor 0 -> 3)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R143_retry2 assigned (floor 0 -> 7)
+   482.70s | E1   | ASSIGN           |     0 | 13 / 13 | R149_retry1 assigned (floor 0 -> 1)
+   483.11s | E2   | ARRIVE           |    14 |  4 / 20 | Arrived at floor 14; opening doors (1.80s)
+   484.91s | E2   | DOOR_OPENED      |    14 |  4 / 20 | Doors fully open
+   484.91s | E2   | PICKUP           |    14 |  5 / 20 | R147 boarded -> dst 20 (wait=39.91s)
+   484.91s | E2   | BOARDING         |    14 |  5 / 20 | 1 passenger movement(s), duration=0.59s
+   485.50s | E2   | DOOR_CLOSING     |    14 |  5 / 20 | Closing doors (2.20s)
+   487.61s | E1   | DOOR_CLOSING     |     0 | 13 / 13 | Closing doors (2.50s)
+   487.70s | E2   | DOOR_CLOSED      |    14 |  5 / 20 | Doors closed; queue=[11, 10, 0, 20]
+   487.70s | E2   | MOVE_START       |    14 |  5 / 20 | Moving DOWN from floor 14 -> 11 (eta=5.48s, queue=[11, 10, 0, 20])
+   489.52s | E2   | FLOOR_PASS       |    13 |  5 / 20 | Passing floor 13 (heading to 11)
+   490.11s | E1   | DOOR_CLOSED      |     0 | 13 / 13 | Doors closed; queue=[1, 2, 4, 5, 8, 9, 12, 15, 17]
+   490.11s | E1   | MOVE_START       |     0 | 13 / 13 | Moving UP from floor 0 -> 1 (eta=3.65s, queue=[1, 2, 4, 5, 8, 9, 12, 15, 17])
+   491.35s | E2   | FLOOR_PASS       |    12 |  5 / 20 | Passing floor 12 (heading to 11)
+   493.18s | E2   | ARRIVE           |    11 |  5 / 20 | Arrived at floor 11; opening doors (1.80s)
+   493.76s | E1   | ARRIVE           |     1 | 13 / 13 | Arrived at floor 1; opening doors (2.00s)
+   494.98s | E2   | DOOR_OPENED      |    11 |  5 / 20 | Doors fully open
+   494.98s | E2   | DROPOFF          |    11 |  5 / 20 | R139 exited (wait=19.11s, travel=69.97s, total=89.09s)
+   494.98s | E2   | BOARDING         |    11 |  4 / 20 | 1 passenger movement(s), duration=1.22s
+   495.76s | E1   | DOOR_OPENED      |     1 | 13 / 13 | Doors fully open
+   495.76s | E1   | DROPOFF          |     1 | 13 / 13 | R95_retry1 exited (wait=52.74s, travel=13.06s, total=65.80s)
+   495.76s | E1   | PICKUP           |     1 | 13 / 13 | R127_retry1 boarded -> dst 0 (wait=82.15s)
+   495.76s | E1   | BOARDING         |     1 | 13 / 13 | 2 passenger movement(s), duration=2.68s
+   496.19s | E2   | DOOR_CLOSING     |    11 |  4 / 20 | Closing doors (2.20s)
+   498.39s | E2   | DOOR_CLOSED      |    11 |  4 / 20 | Doors closed; queue=[10, 0, 20]
+   498.39s | E2   | MOVE_START       |    11 |  4 / 20 | Moving DOWN from floor 11 -> 10 (eta=3.16s, queue=[10, 0, 20])
+   498.44s | E1   | DOOR_CLOSING     |     1 | 13 / 13 | Closing doors (2.50s)
+   500.94s | E1   | DOOR_CLOSED      |     1 | 13 / 13 | Doors closed; queue=[2, 4, 5, 8, 9, 12, 15, 17, 0]
+   500.94s | E1   | MOVE_START       |     1 | 13 / 13 | Moving UP from floor 1 -> 2 (eta=3.65s, queue=[2, 4, 5, 8, 9, 12, 15, 17, 0])
+   501.55s | E2   | ARRIVE           |    10 |  4 / 20 | Arrived at floor 10; opening doors (1.80s)
+   503.35s | E2   | DOOR_OPENED      |    10 |  4 / 20 | Doors fully open
+   503.35s | E2   | PICKUP           |    10 |  5 / 20 | R144 boarded -> dst 0 (wait=73.78s)
+   503.35s | E2   | BOARDING         |    10 |  5 / 20 | 1 passenger movement(s), duration=1.19s
+   504.54s | E2   | DOOR_CLOSING     |    10 |  5 / 20 | Closing doors (2.20s)
+   504.59s | E1   | ARRIVE           |     2 | 13 / 13 | Arrived at floor 2; opening doors (2.00s)
+   506.59s | E1   | DOOR_OPENED      |     2 | 13 / 13 | Doors fully open
+   506.59s | E1   | DROPOFF          |     2 | 13 / 13 | R99 exited (wait=141.31s, travel=92.97s, total=234.28s)
+   506.59s | E1   | PICKUP           |     2 | 13 / 13 | R100_retry1 boarded -> dst 0 (wait=103.31s)
+   506.59s | E1   | FULL_RETRY       |     2 | 13 / 13 | R109_retry1 could not board (car full) -> re-issued as R109_retry2
+   506.59s | E1   | FULL_RETRY       |     2 | 13 / 13 | R115_retry1 could not board (car full) -> re-issued as R115_retry2
+   506.59s | E1   | BOARDING         |     2 | 13 / 13 | 2 passenger movement(s), duration=3.68s
+   506.59s | E1   | ASSIGN           |     2 | 13 / 13 | R109_retry2 assigned (floor 2 -> 0)
+   506.59s | E1   | ASSIGN           |     2 | 13 / 13 | R115_retry2 assigned (floor 2 -> 14)
+   506.74s | E2   | DOOR_CLOSED      |    10 |  5 / 20 | Doors closed; queue=[0, 20]
+   506.74s | E2   | MOVE_START       |    10 |  5 / 20 | Moving DOWN from floor 10 -> 0 (eta=11.33s, queue=[0, 20])
+   507.87s | E2   | FLOOR_PASS       |     9 |  5 / 20 | Passing floor 9 (heading to 0)
+   509.01s | E2   | FLOOR_PASS       |     8 |  5 / 20 | Passing floor 8 (heading to 0)
+   510.14s | E2   | FLOOR_PASS       |     7 |  5 / 20 | Passing floor 7 (heading to 0)
+   510.27s | E1   | DOOR_CLOSING     |     2 | 13 / 13 | Closing doors (2.50s)
+   511.27s | E2   | FLOOR_PASS       |     6 |  5 / 20 | Passing floor 6 (heading to 0)
+   512.41s | E2   | FLOOR_PASS       |     5 |  5 / 20 | Passing floor 5 (heading to 0)
+   512.77s | E1   | DOOR_CLOSED      |     2 | 13 / 13 | Doors closed; queue=[4, 5, 8, 9, 12, 15, 17, 0]
+   512.77s | E1   | MOVE_START       |     2 | 13 / 13 | Moving UP from floor 2 -> 4 (eta=5.16s, queue=[4, 5, 8, 9, 12, 15, 17, 0])
+   513.54s | E2   | FLOOR_PASS       |     4 |  5 / 20 | Passing floor 4 (heading to 0)
+   514.67s | E2   | FLOOR_PASS       |     3 |  5 / 20 | Passing floor 3 (heading to 0)
+   515.35s | E1   | FLOOR_PASS       |     3 | 13 / 13 | Passing floor 3 (heading to 4)
+   515.81s | E2   | FLOOR_PASS       |     2 |  5 / 20 | Passing floor 2 (heading to 0)
+   516.94s | E2   | FLOOR_PASS       |     1 |  5 / 20 | Passing floor 1 (heading to 0)
+   517.93s | E1   | ARRIVE           |     4 | 13 / 13 | Arrived at floor 4; opening doors (2.00s)
+   518.07s | E2   | ARRIVE           |     0 |  5 / 20 | Arrived at floor 0; opening doors (1.80s)
+   519.87s | E2   | DOOR_OPENED      |     0 |  5 / 20 | Doors fully open
+   519.87s | E2   | DROPOFF          |     0 |  5 / 20 | R137 exited (wait=23.10s, travel=94.87s, total=117.97s)
+   519.87s | E2   | DROPOFF          |     0 |  5 / 20 | R132 exited (wait=69.82s, travel=65.54s, total=135.35s)
+   519.87s | E2   | DROPOFF          |     0 |  5 / 20 | R136 exited (wait=58.23s, travel=65.54s, total=123.76s)
+   519.87s | E2   | DROPOFF          |     0 |  5 / 20 | R144 exited (wait=73.78s, travel=16.52s, total=90.30s)
+   519.87s | E2   | PICKUP           |     0 |  2 / 20 | R140 boarded -> dst 20 (wait=109.28s)
+   519.87s | E2   | PICKUP           |     0 |  3 / 20 | R97_retry1 boarded -> dst 20 (wait=89.91s)
+   519.87s | E2   | PICKUP           |     0 |  4 / 20 | R133_retry1 boarded -> dst 12 (wait=89.91s)
+   519.87s | E2   | PICKUP           |     0 |  5 / 20 | R148 boarded -> dst 11 (wait=72.58s)
+   519.87s | E2   | BOARDING         |     0 |  5 / 20 | 8 passenger movement(s), duration=6.88s
+   519.93s | E1   | DOOR_OPENED      |     4 | 13 / 13 | Doors fully open
+   519.93s | E1   | DROPOFF          |     4 | 13 / 13 | R62 exited (wait=249.88s, travel=89.97s, total=339.85s)
+   519.93s | E1   | PICKUP           |     4 | 13 / 13 | R141 boarded -> dst 2 (wait=105.57s)
+   519.93s | E1   | BOARDING         |     4 | 13 / 13 | 2 passenger movement(s), duration=2.14s
+   522.08s | E1   | DOOR_CLOSING     |     4 | 13 / 13 | Closing doors (2.50s)
+   524.58s | E1   | DOOR_CLOSED      |     4 | 13 / 13 | Doors closed; queue=[5, 8, 9, 12, 15, 17, 2, 0]
+   524.58s | E1   | MOVE_START       |     4 | 13 / 13 | Moving UP from floor 4 -> 5 (eta=3.65s, queue=[5, 8, 9, 12, 15, 17, 2, 0])
+   526.75s | E2   | DOOR_CLOSING     |     0 |  5 / 20 | Closing doors (2.20s)
+   528.23s | E1   | ARRIVE           |     5 | 13 / 13 | Arrived at floor 5; opening doors (2.00s)
+   528.95s | E2   | DOOR_CLOSED      |     0 |  5 / 20 | Doors closed; queue=[11, 12, 20]
+   528.95s | E2   | MOVE_START       |     0 |  5 / 20 | Moving UP from floor 0 -> 11 (eta=12.17s, queue=[11, 12, 20])
+   530.05s | E2   | FLOOR_PASS       |     1 |  5 / 20 | Passing floor 1 (heading to 11)
+   530.23s | E1   | DOOR_OPENED      |     5 | 13 / 13 | Doors fully open
+   530.23s | E1   | DROPOFF          |     5 | 13 / 13 | R103 exited (wait=161.13s, travel=76.65s, total=237.79s)
+   530.23s | E1   | DROPOFF          |     5 | 13 / 13 | R90_retry1 exited (wait=52.74s, travel=47.52s, total=100.26s)
+   530.23s | E1   | PICKUP           |     5 | 12 / 13 | R65_retry1 boarded -> dst -1 (wait=333.82s)
+   530.23s | E1   | PICKUP           |     5 | 13 / 13 | R123 boarded -> dst 7 (wait=174.81s)
+   530.23s | E1   | BOARDING         |     5 | 13 / 13 | 4 passenger movement(s), duration=4.12s
+   531.16s | E2   | FLOOR_PASS       |     2 |  5 / 20 | Passing floor 2 (heading to 11)
+   532.27s | E2   | FLOOR_PASS       |     3 |  5 / 20 | Passing floor 3 (heading to 11)
+   533.37s | E2   | FLOOR_PASS       |     4 |  5 / 20 | Passing floor 4 (heading to 11)
+   534.35s | E1   | DOOR_CLOSING     |     5 | 13 / 13 | Closing doors (2.50s)
+   534.48s | E2   | FLOOR_PASS       |     5 |  5 / 20 | Passing floor 5 (heading to 11)
+   535.59s | E2   | FLOOR_PASS       |     6 |  5 / 20 | Passing floor 6 (heading to 11)
+   536.69s | E2   | FLOOR_PASS       |     7 |  5 / 20 | Passing floor 7 (heading to 11)
+   536.85s | E1   | DOOR_CLOSED      |     5 | 13 / 13 | Doors closed; queue=[7, 8, 9, 12, 15, 17, 2, 0, -1]
+   536.85s | E1   | MOVE_START       |     5 | 13 / 13 | Moving UP from floor 5 -> 7 (eta=5.16s, queue=[7, 8, 9, 12, 15, 17, 2, 0, -1])
+   537.80s | E2   | FLOOR_PASS       |     8 |  5 / 20 | Passing floor 8 (heading to 11)
+   538.90s | E2   | FLOOR_PASS       |     9 |  5 / 20 | Passing floor 9 (heading to 11)
+   539.43s | E1   | FLOOR_PASS       |     6 | 13 / 13 | Passing floor 6 (heading to 7)
+   540.01s | E2   | FLOOR_PASS       |    10 |  5 / 20 | Passing floor 10 (heading to 11)
+   541.12s | E2   | ARRIVE           |    11 |  5 / 20 | Arrived at floor 11; opening doors (1.80s)
+   542.01s | E1   | ARRIVE           |     7 | 13 / 13 | Arrived at floor 7; opening doors (2.00s)
+   542.92s | E2   | DOOR_OPENED      |    11 |  5 / 20 | Doors fully open
+   542.92s | E2   | DROPOFF          |    11 |  5 / 20 | R148 exited (wait=72.58s, travel=23.04s, total=95.63s)
+   542.92s | E2   | BOARDING         |    11 |  4 / 20 | 1 passenger movement(s), duration=0.74s
+   543.66s | E2   | DOOR_CLOSING     |    11 |  4 / 20 | Closing doors (2.20s)
+   544.01s | E1   | DOOR_OPENED      |     7 | 13 / 13 | Doors fully open
+   544.01s | E1   | DROPOFF          |     7 | 13 / 13 | R123 exited (wait=174.81s, travel=13.78s, total=188.59s)
+   544.01s | E1   | PICKUP           |     7 | 13 / 13 | R146 boarded -> dst 6 (wait=101.79s)
+   544.01s | E1   | BOARDING         |     7 | 13 / 13 | 2 passenger movement(s), duration=2.78s
+   545.86s | E2   | DOOR_CLOSED      |    11 |  4 / 20 | Doors closed; queue=[12, 20]
+   545.86s | E2   | MOVE_START       |    11 |  4 / 20 | Moving UP from floor 11 -> 12 (eta=3.16s, queue=[12, 20])
+   546.79s | E1   | DOOR_CLOSING     |     7 | 13 / 13 | Closing doors (2.50s)
+   549.02s | E2   | ARRIVE           |    12 |  4 / 20 | Arrived at floor 12; opening doors (1.80s)
+   549.29s | E1   | DOOR_CLOSED      |     7 | 13 / 13 | Doors closed; queue=[8, 9, 12, 15, 17, 6, 2, 0, -1]
+   549.29s | E1   | MOVE_START       |     7 | 13 / 13 | Moving UP from floor 7 -> 8 (eta=3.65s, queue=[8, 9, 12, 15, 17, 6, 2, 0, -1])
+   550.82s | E2   | DOOR_OPENED      |    12 |  4 / 20 | Doors fully open
+   550.82s | E2   | DROPOFF          |    12 |  4 / 20 | R133_retry1 exited (wait=89.91s, travel=30.95s, total=120.86s)
+   550.82s | E2   | BOARDING         |    12 |  3 / 20 | 1 passenger movement(s), duration=1.13s
+   551.95s | E2   | DOOR_CLOSING     |    12 |  3 / 20 | Closing doors (2.20s)
+   552.94s | E1   | ARRIVE           |     8 | 13 / 13 | Arrived at floor 8; opening doors (2.00s)
+   554.15s | E2   | DOOR_CLOSED      |    12 |  3 / 20 | Doors closed; queue=[20]
+   554.15s | E2   | MOVE_START       |    12 |  3 / 20 | Moving UP from floor 12 -> 20 (eta=9.67s, queue=[20])
+   554.94s | E1   | DOOR_OPENED      |     8 | 13 / 13 | Doors fully open
+   554.94s | E1   | DROPOFF          |     8 | 13 / 13 | R104 exited (wait=86.51s, travel=174.77s, total=261.27s)
+   554.94s | E1   | DROPOFF          |     8 | 13 / 13 | R94 exited (wait=147.44s, travel=141.32s, total=288.76s)
+   554.94s | E1   | DROPOFF          |     8 | 13 / 13 | R68 exited (wait=236.38s, travel=124.98s, total=361.36s)
+   554.94s | E1   | PICKUP           |     8 | 11 / 13 | R150 boarded -> dst 0 (wait=104.94s)
+   554.94s | E1   | BOARDING         |     8 | 11 / 13 | 4 passenger movement(s), duration=4.87s
+   555.36s | E2   | FLOOR_PASS       |    13 |  3 / 20 | Passing floor 13 (heading to 20)
+   556.57s | E2   | FLOOR_PASS       |    14 |  3 / 20 | Passing floor 14 (heading to 20)
+   557.78s | E2   | FLOOR_PASS       |    15 |  3 / 20 | Passing floor 15 (heading to 20)
+   558.98s | E2   | FLOOR_PASS       |    16 |  3 / 20 | Passing floor 16 (heading to 20)
+   559.81s | E1   | DOOR_CLOSING     |     8 | 11 / 13 | Closing doors (2.50s)
+   560.19s | E2   | FLOOR_PASS       |    17 |  3 / 20 | Passing floor 17 (heading to 20)
+   561.40s | E2   | FLOOR_PASS       |    18 |  3 / 20 | Passing floor 18 (heading to 20)
+   562.31s | E1   | DOOR_CLOSED      |     8 | 11 / 13 | Doors closed; queue=[9, 11, 12, 13, 15, 17, 18, 20, 6, 3, 2, 0, -1, -2]
+   562.31s | E1   | MOVE_START       |     8 | 11 / 13 | Moving UP from floor 8 -> 9 (eta=3.65s, queue=[9, 11, 12, 13, 15, 17, 18, 20, 6, 3, 2, 0, -1, -2])
+   562.61s | E2   | FLOOR_PASS       |    19 |  3 / 20 | Passing floor 19 (heading to 20)
+   563.82s | E2   | ARRIVE           |    20 |  3 / 20 | Arrived at floor 20; opening doors (1.80s)
+   565.62s | E2   | DOOR_OPENED      |    20 |  3 / 20 | Doors fully open
+   565.62s | E2   | DROPOFF          |    20 |  3 / 20 | R147 exited (wait=39.91s, travel=80.71s, total=120.62s)
+   565.62s | E2   | DROPOFF          |    20 |  3 / 20 | R140 exited (wait=109.28s, travel=45.74s, total=155.03s)
+   565.62s | E2   | DROPOFF          |    20 |  3 / 20 | R97_retry1 exited (wait=89.91s, travel=45.74s, total=135.65s)
+   565.62s | E2   | BOARDING         |    20 |  0 / 20 | 3 passenger movement(s), duration=3.05s
+   565.96s | E1   | ARRIVE           |     9 | 11 / 13 | Arrived at floor 9; opening doors (2.00s)
+   567.96s | E1   | DOOR_OPENED      |     9 | 11 / 13 | Doors fully open
+   567.96s | E1   | DROPOFF          |     9 | 11 / 13 | R57 exited (wait=269.28s, travel=138.00s, total=407.28s)
+   567.96s | E1   | PICKUP           |     9 | 11 / 13 | R71_retry1 boarded -> dst 0 (wait=347.51s)
+   567.96s | E1   | PICKUP           |     9 | 12 / 13 | R72_retry1 boarded -> dst 17 (wait=347.51s)
+   567.96s | E1   | PICKUP           |     9 | 13 / 13 | R78_retry1 boarded -> dst 0 (wait=347.51s)
+   567.96s | E1   | FULL_RETRY       |     9 | 13 / 13 | R84 could not board (car full) -> re-issued as R84_retry1
+   567.96s | E1   | FULL_RETRY       |     9 | 13 / 13 | R145 could not board (car full) -> re-issued as R145_retry1
+   567.96s | E1   | BOARDING         |     9 | 13 / 13 | 4 passenger movement(s), duration=4.71s
+   567.96s | E1   | ASSIGN           |     9 | 13 / 13 | R84_retry1 assigned (floor 9 -> 7)
+   567.96s | E1   | ASSIGN           |     9 | 13 / 13 | R145_retry1 assigned (floor 9 -> 0)
+   568.67s | E2   | DOOR_CLOSING     |    20 |  0 / 20 | Closing doors (2.20s)
+   570.87s | E2   | DOOR_CLOSED      |    20 |  0 / 20 | Doors closed; queue=[]
+   570.87s | E2   | IDLE             |    20 |  0 / 20 | Queue empty; waiting for calls
+   572.67s | E1   | DOOR_CLOSING     |     9 | 13 / 13 | Closing doors (2.50s)
+   575.17s | E1   | DOOR_CLOSED      |     9 | 13 / 13 | Doors closed; queue=[12, 15, 17, 6, 2, 0, -1]
+   575.17s | E1   | MOVE_START       |     9 | 13 / 13 | Moving UP from floor 9 -> 12 (eta=6.42s, queue=[12, 15, 17, 6, 2, 0, -1])
+   577.31s | E1   | FLOOR_PASS       |    10 | 13 / 13 | Passing floor 10 (heading to 12)
+   579.45s | E1   | FLOOR_PASS       |    11 | 13 / 13 | Passing floor 11 (heading to 12)
+   581.59s | E1   | ARRIVE           |    12 | 13 / 13 | Arrived at floor 12; opening doors (2.00s)
+   583.59s | E1   | DOOR_OPENED      |    12 | 13 / 13 | Doors fully open
+   583.59s | E1   | DROPOFF          |    12 | 13 / 13 | R69 exited (wait=268.16s, travel=118.91s, total=387.07s)
+   583.59s | E1   | PICKUP           |    12 | 13 / 13 | R15 boarded -> dst 3 (wait=540.80s)
+   583.59s | E1   | FULL_RETRY       |    12 | 13 / 13 | R124 could not board (car full) -> re-issued as R124_retry1
+   583.59s | E1   | BOARDING         |    12 | 13 / 13 | 2 passenger movement(s), duration=3.05s
+   583.59s | E1   | ASSIGN           |    12 | 13 / 13 | R124_retry1 assigned (floor 12 -> 7)
+   586.64s | E1   | DOOR_CLOSING     |    12 | 13 / 13 | Closing doors (2.50s)
+   589.14s | E1   | DOOR_CLOSED      |    12 | 13 / 13 | Doors closed; queue=[15, 17, 6, 3, 2, 0, -1]
+   589.14s | E1   | MOVE_START       |    12 | 13 / 13 | Moving UP from floor 12 -> 15 (eta=6.42s, queue=[15, 17, 6, 3, 2, 0, -1])
+   591.28s | E1   | FLOOR_PASS       |    13 | 13 / 13 | Passing floor 13 (heading to 15)
+   593.42s | E1   | FLOOR_PASS       |    14 | 13 / 13 | Passing floor 14 (heading to 15)
+   595.55s | E1   | ARRIVE           |    15 | 13 / 13 | Arrived at floor 15; opening doors (2.00s)
+   597.55s | E1   | DOOR_OPENED      |    15 | 13 / 13 | Doors fully open
+   597.55s | E1   | DROPOFF          |    15 | 13 / 13 | R27 exited (wait=294.39s, travel=229.34s, total=523.72s)
+   597.55s | E1   | DROPOFF          |    15 | 13 / 13 | R87 exited (wait=175.06s, travel=167.59s, total=342.65s)
+   597.55s | E1   | BOARDING         |    15 | 11 / 13 | 2 passenger movement(s), duration=2.21s
+   599.76s | E1   | DOOR_CLOSING     |    15 | 11 / 13 | Closing doors (2.50s)
+   602.26s | E1   | DOOR_CLOSED      |    15 | 11 / 13 | Doors closed; queue=[17, 18, 20, 13, 12, 11, 9, 6, 3, 2, 0, -1, -2]
+   602.26s | E1   | MOVE_START       |    15 | 11 / 13 | Moving UP from floor 15 -> 17 (eta=5.16s, queue=[17, 18, 20, 13, 12, 11, 9, 6, 3, 2, 0, -1, -2])
+   604.85s | E1   | FLOOR_PASS       |    16 | 11 / 13 | Passing floor 16 (heading to 17)
+   607.43s | E1   | ARRIVE           |    17 | 11 / 13 | Arrived at floor 17; opening doors (2.00s)
+   609.43s | E1   | DOOR_OPENED      |    17 | 11 / 13 | Doors fully open
+   609.43s | E1   | DROPOFF          |    17 | 11 / 13 | R113 exited (wait=74.31s, travel=217.88s, total=292.20s)
+   609.43s | E1   | DROPOFF          |    17 | 11 / 13 | R72_retry1 exited (wait=347.51s, travel=41.47s, total=388.98s)
+   609.43s | E1   | BOARDING         |    17 |  9 / 13 | 2 passenger movement(s), duration=3.00s
+   612.43s | E1   | DOOR_CLOSING     |    17 |  9 / 13 | Closing doors (2.50s)
+   614.93s | E1   | DOOR_CLOSED      |    17 |  9 / 13 | Doors closed; queue=[18, 20, 13, 12, 11, 9, 6, 3, 2, 0, -1, -2]
+   614.93s | E1   | MOVE_START       |    17 |  9 / 13 | Moving UP from floor 17 -> 18 (eta=3.65s, queue=[18, 20, 13, 12, 11, 9, 6, 3, 2, 0, -1, -2])
+   618.58s | E1   | ARRIVE           |    18 |  9 / 13 | Arrived at floor 18; opening doors (2.00s)
+   620.58s | E1   | DOOR_OPENED      |    18 |  9 / 13 | Doors fully open
+   620.58s | E1   | PICKUP           |    18 | 10 / 13 | R114 boarded -> dst 1 (wait=296.77s)
+   620.58s | E1   | BOARDING         |    18 | 10 / 13 | 1 passenger movement(s), duration=0.99s
+   621.57s | E1   | DOOR_CLOSING     |    18 | 10 / 13 | Closing doors (2.50s)
+   624.07s | E1   | DOOR_CLOSED      |    18 | 10 / 13 | Doors closed; queue=[20, 13, 12, 11, 9, 6, 3, 2, 1, 0, -1, -2]
+   624.07s | E1   | MOVE_START       |    18 | 10 / 13 | Moving UP from floor 18 -> 20 (eta=5.16s, queue=[20, 13, 12, 11, 9, 6, 3, 2, 1, 0, -1, -2])
+   626.65s | E1   | FLOOR_PASS       |    19 | 10 / 13 | Passing floor 19 (heading to 20)
+   629.23s | E1   | ARRIVE           |    20 | 10 / 13 | Arrived at floor 20; opening doors (2.00s)
+   631.23s | E1   | DOOR_OPENED      |    20 | 10 / 13 | Doors fully open
+   631.23s | E1   | PICKUP           |    20 | 11 / 13 | R121 boarded -> dst -1 (wait=279.17s)
+   631.23s | E1   | BOARDING         |    20 | 11 / 13 | 1 passenger movement(s), duration=1.47s
+   632.70s | E1   | DOOR_CLOSING     |    20 | 11 / 13 | Closing doors (2.50s)
+   635.20s | E1   | DOOR_CLOSED      |    20 | 11 / 13 | Doors closed; queue=[13, 12, 11, 9, 6, 3, 2, 1, 0, -1, -2]
+   635.20s | E1   | MOVE_START       |    20 | 11 / 13 | Moving DOWN from floor 20 -> 13 (eta=11.42s, queue=[13, 12, 11, 9, 6, 3, 2, 1, 0, -1, -2])
+   636.83s | E1   | FLOOR_PASS       |    19 | 11 / 13 | Passing floor 19 (heading to 13)
+   638.46s | E1   | FLOOR_PASS       |    18 | 11 / 13 | Passing floor 18 (heading to 13)
+   640.09s | E1   | FLOOR_PASS       |    17 | 11 / 13 | Passing floor 17 (heading to 13)
+   641.72s | E1   | FLOOR_PASS       |    16 | 11 / 13 | Passing floor 16 (heading to 13)
+   643.35s | E1   | FLOOR_PASS       |    15 | 11 / 13 | Passing floor 15 (heading to 13)
+   644.99s | E1   | FLOOR_PASS       |    14 | 11 / 13 | Passing floor 14 (heading to 13)
+   646.62s | E1   | ARRIVE           |    13 | 11 / 13 | Arrived at floor 13; opening doors (2.00s)
+   648.62s | E1   | DOOR_OPENED      |    13 | 11 / 13 | Doors fully open
+   648.62s | E1   | PICKUP           |    13 | 12 / 13 | R74_retry1 boarded -> dst 9 (wait=307.35s)
+   648.62s | E1   | BOARDING         |    13 | 12 / 13 | 1 passenger movement(s), duration=0.44s
+   649.06s | E1   | DOOR_CLOSING     |    13 | 12 / 13 | Closing doors (2.50s)
+   651.56s | E1   | DOOR_CLOSED      |    13 | 12 / 13 | Doors closed; queue=[12, 11, 9, 6, 3, 2, 1, 0, -1, -2]
+   651.56s | E1   | MOVE_START       |    13 | 12 / 13 | Moving DOWN from floor 13 -> 12 (eta=3.65s, queue=[12, 11, 9, 6, 3, 2, 1, 0, -1, -2])
+   655.21s | E1   | ARRIVE           |    12 | 12 / 13 | Arrived at floor 12; opening doors (2.00s)
+   657.21s | E1   | DOOR_OPENED      |    12 | 12 / 13 | Doors fully open
+   657.21s | E1   | PICKUP           |    12 | 13 / 13 | R124_retry1 boarded -> dst 7 (wait=73.62s)
+   657.21s | E1   | BOARDING         |    12 | 13 / 13 | 1 passenger movement(s), duration=1.32s
+   658.53s | E1   | DOOR_CLOSING     |    12 | 13 / 13 | Closing doors (2.50s)
+   661.03s | E1   | DOOR_CLOSED      |    12 | 13 / 13 | Doors closed; queue=[9, 7, 6, 3, 2, 1, 0, -1]
+   661.03s | E1   | MOVE_START       |    12 | 13 / 13 | Moving DOWN from floor 12 -> 9 (eta=6.42s, queue=[9, 7, 6, 3, 2, 1, 0, -1])
+   663.17s | E1   | FLOOR_PASS       |    11 | 13 / 13 | Passing floor 11 (heading to 9)
+   665.31s | E1   | FLOOR_PASS       |    10 | 13 / 13 | Passing floor 10 (heading to 9)
+   667.45s | E1   | ARRIVE           |     9 | 13 / 13 | Arrived at floor 9; opening doors (2.00s)
+   669.45s | E1   | DOOR_OPENED      |     9 | 13 / 13 | Doors fully open
+   669.45s | E1   | DROPOFF          |     9 | 13 / 13 | R74_retry1 exited (wait=307.35s, travel=20.83s, total=328.18s)
+   669.45s | E1   | PICKUP           |     9 | 13 / 13 | R84_retry1 boarded -> dst 7 (wait=101.49s)
+   669.45s | E1   | FULL_RETRY       |     9 | 13 / 13 | R145_retry1 could not board (car full) -> re-issued as R145_retry2
+   669.45s | E1   | BOARDING         |     9 | 13 / 13 | 2 passenger movement(s), duration=2.77s
+   669.45s | E1   | ASSIGN           |     9 | 13 / 13 | R145_retry2 assigned (floor 9 -> 0)
+   672.22s | E1   | DOOR_CLOSING     |     9 | 13 / 13 | Closing doors (2.50s)
+   674.72s | E1   | DOOR_CLOSED      |     9 | 13 / 13 | Doors closed; queue=[7, 6, 3, 2, 1, 0, -1]
+   674.72s | E1   | MOVE_START       |     9 | 13 / 13 | Moving DOWN from floor 9 -> 7 (eta=5.16s, queue=[7, 6, 3, 2, 1, 0, -1])
+   677.31s | E1   | FLOOR_PASS       |     8 | 13 / 13 | Passing floor 8 (heading to 7)
+   679.89s | E1   | ARRIVE           |     7 | 13 / 13 | Arrived at floor 7; opening doors (2.00s)
+   681.89s | E1   | DOOR_OPENED      |     7 | 13 / 13 | Doors fully open
+   681.89s | E1   | DROPOFF          |     7 | 13 / 13 | R124_retry1 exited (wait=73.62s, travel=24.68s, total=98.30s)
+   681.89s | E1   | DROPOFF          |     7 | 13 / 13 | R84_retry1 exited (wait=101.49s, travel=12.44s, total=113.93s)
+   681.89s | E1   | BOARDING         |     7 | 11 / 13 | 2 passenger movement(s), duration=2.62s
+   684.50s | E1   | DOOR_CLOSING     |     7 | 11 / 13 | Closing doors (2.50s)
+   687.00s | E1   | DOOR_CLOSED      |     7 | 11 / 13 | Doors closed; queue=[6, 3, 2, 1, 0, -1, -2, 9, 11]
+   687.00s | E1   | MOVE_START       |     7 | 11 / 13 | Moving DOWN from floor 7 -> 6 (eta=3.65s, queue=[6, 3, 2, 1, 0, -1, -2, 9, 11])
+   690.66s | E1   | ARRIVE           |     6 | 11 / 13 | Arrived at floor 6; opening doors (2.00s)
+   692.66s | E1   | DOOR_OPENED      |     6 | 11 / 13 | Doors fully open
+   692.66s | E1   | DROPOFF          |     6 | 11 / 13 | R146 exited (wait=101.79s, travel=148.64s, total=250.44s)
+   692.66s | E1   | PICKUP           |     6 | 11 / 13 | R59_retry1 boarded -> dst 9 (wait=324.44s)
+   692.66s | E1   | PICKUP           |     6 | 12 / 13 | R98_retry1 boarded -> dst 20 (wait=324.44s)
+   692.66s | E1   | PICKUP           |     6 | 13 / 13 | R116_retry1 boarded -> dst 0 (wait=324.44s)
+   692.66s | E1   | BOARDING         |     6 | 13 / 13 | 4 passenger movement(s), duration=5.09s
+   697.74s | E1   | DOOR_CLOSING     |     6 | 13 / 13 | Closing doors (2.50s)
+   700.24s | E1   | DOOR_CLOSED      |     6 | 13 / 13 | Doors closed; queue=[3, 2, 1, 0, -1, 9, 20]
+   700.24s | E1   | MOVE_START       |     6 | 13 / 13 | Moving DOWN from floor 6 -> 3 (eta=6.42s, queue=[3, 2, 1, 0, -1, 9, 20])
+   702.38s | E1   | FLOOR_PASS       |     5 | 13 / 13 | Passing floor 5 (heading to 3)
+   704.52s | E1   | FLOOR_PASS       |     4 | 13 / 13 | Passing floor 4 (heading to 3)
+   706.66s | E1   | ARRIVE           |     3 | 13 / 13 | Arrived at floor 3; opening doors (2.00s)
+   708.66s | E1   | DOOR_OPENED      |     3 | 13 / 13 | Doors fully open
+   708.66s | E1   | DROPOFF          |     3 | 13 / 13 | R15 exited (wait=540.80s, travel=125.07s, total=665.87s)
+   708.66s | E1   | PICKUP           |     3 | 13 / 13 | R118_retry1 boarded -> dst 20 (wait=317.12s)
+   708.66s | E1   | FULL_RETRY       |     3 | 13 / 13 | R130_retry1 could not board (car full) -> re-issued as R130_retry2
+   708.66s | E1   | BOARDING         |     3 | 13 / 13 | 2 passenger movement(s), duration=2.06s
+   708.66s | E1   | ASSIGN           |     3 | 13 / 13 | R130_retry2 assigned (floor 3 -> 7)
+   710.72s | E1   | DOOR_CLOSING     |     3 | 13 / 13 | Closing doors (2.50s)
+   713.22s | E1   | DOOR_CLOSED      |     3 | 13 / 13 | Doors closed; queue=[2, 1, 0, -1, 9, 20]
+   713.22s | E1   | MOVE_START       |     3 | 13 / 13 | Moving DOWN from floor 3 -> 2 (eta=3.65s, queue=[2, 1, 0, -1, 9, 20])
+   716.87s | E1   | ARRIVE           |     2 | 13 / 13 | Arrived at floor 2; opening doors (2.00s)
+   718.87s | E1   | DOOR_OPENED      |     2 | 13 / 13 | Doors fully open
+   718.87s | E1   | DROPOFF          |     2 | 13 / 13 | R141 exited (wait=105.57s, travel=198.94s, total=304.51s)
+   718.87s | E1   | PICKUP           |     2 | 13 / 13 | R109_retry2 boarded -> dst 0 (wait=212.28s)
+   718.87s | E1   | FULL_RETRY       |     2 | 13 / 13 | R115_retry2 could not board (car full) -> re-issued as R115_retry3
+   718.87s | E1   | BOARDING         |     2 | 13 / 13 | 2 passenger movement(s), duration=2.14s
+   718.87s | E1   | ASSIGN           |     2 | 13 / 13 | R115_retry3 assigned (floor 2 -> 14)
+   721.01s | E1   | DOOR_CLOSING     |     2 | 13 / 13 | Closing doors (2.50s)
+   723.51s | E1   | DOOR_CLOSED      |     2 | 13 / 13 | Doors closed; queue=[1, 0, -1, 9, 20]
+   723.51s | E1   | MOVE_START       |     2 | 13 / 13 | Moving DOWN from floor 2 -> 1 (eta=3.65s, queue=[1, 0, -1, 9, 20])
+   727.16s | E1   | ARRIVE           |     1 | 13 / 13 | Arrived at floor 1; opening doors (2.00s)
+   729.16s | E1   | DOOR_OPENED      |     1 | 13 / 13 | Doors fully open
+   729.16s | E1   | DROPOFF          |     1 | 13 / 13 | R114 exited (wait=296.77s, travel=108.58s, total=405.35s)
+   729.16s | E1   | BOARDING         |     1 | 12 / 13 | 1 passenger movement(s), duration=1.16s
+   730.32s | E1   | DOOR_CLOSING     |     1 | 12 / 13 | Closing doors (2.50s)
+   732.82s | E1   | DOOR_CLOSED      |     1 | 12 / 13 | Doors closed; queue=[0, -1, -2, 2, 3, 9, 11, 20]
+   732.82s | E1   | MOVE_START       |     1 | 12 / 13 | Moving DOWN from floor 1 -> 0 (eta=3.65s, queue=[0, -1, -2, 2, 3, 9, 11, 20])
+   736.47s | E1   | ARRIVE           |     0 | 12 / 13 | Arrived at floor 0; opening doors (2.00s)
+   738.47s | E1   | DOOR_OPENED      |     0 | 12 / 13 | Doors fully open
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R127_retry1 exited (wait=82.15s, travel=242.70s, total=324.85s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R100_retry1 exited (wait=103.31s, travel=231.88s, total=335.19s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R150 exited (wait=104.94s, travel=183.53s, total=288.47s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R71_retry1 exited (wait=347.51s, travel=170.51s, total=518.02s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R78_retry1 exited (wait=347.51s, travel=170.51s, total=518.02s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R116_retry1 exited (wait=324.44s, travel=45.81s, total=370.25s)
+   738.47s | E1   | DROPOFF          |     0 | 12 / 13 | R109_retry2 exited (wait=212.28s, travel=19.60s, total=231.88s)
+   738.47s | E1   | PICKUP           |     0 |  6 / 13 | R102_retry2 boarded -> dst 8 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 |  7 / 13 | R111_retry2 boarded -> dst 2 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 |  8 / 13 | R112_retry2 boarded -> dst -1 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 |  9 / 13 | R119_retry2 boarded -> dst 5 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 | 10 / 13 | R122_retry2 boarded -> dst 4 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 | 11 / 13 | R126_retry2 boarded -> dst 5 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 | 12 / 13 | R128_retry2 boarded -> dst 6 (wait=255.76s)
+   738.47s | E1   | PICKUP           |     0 | 13 / 13 | R134_retry2 boarded -> dst -1 (wait=255.76s)
+   738.47s | E1   | FULL_RETRY       |     0 | 13 / 13 | R138_retry2 could not board (car full) -> re-issued as R138_retry3
+   738.47s | E1   | FULL_RETRY       |     0 | 13 / 13 | R142_retry2 could not board (car full) -> re-issued as R142_retry3
+   738.47s | E1   | FULL_RETRY       |     0 | 13 / 13 | R143_retry2 could not board (car full) -> re-issued as R143_retry3
+   738.47s | E1   | FULL_RETRY       |     0 | 13 / 13 | R149_retry1 could not board (car full) -> re-issued as R149_retry2
+   738.47s | E1   | BOARDING         |     0 | 13 / 13 | 15 passenger movement(s), duration=19.58s
+   738.47s | E1   | ASSIGN           |     0 | 13 / 13 | R138_retry3 assigned (floor 0 -> -1)
+   738.47s | E1   | ASSIGN           |     0 | 13 / 13 | R142_retry3 assigned (floor 0 -> 3)
+   738.47s | E1   | ASSIGN           |     0 | 13 / 13 | R143_retry3 assigned (floor 0 -> 7)
+   738.47s | E1   | ASSIGN           |     0 | 13 / 13 | R149_retry2 assigned (floor 0 -> 1)
+   758.05s | E1   | DOOR_CLOSING     |     0 | 13 / 13 | Closing doors (2.50s)
+   760.55s | E1   | DOOR_CLOSED      |     0 | 13 / 13 | Doors closed; queue=[-1, 2, 4, 5, 6, 8, 9, 20]
+   760.55s | E1   | MOVE_START       |     0 | 13 / 13 | Moving DOWN from floor 0 -> -1 (eta=3.65s, queue=[-1, 2, 4, 5, 6, 8, 9, 20])
+   764.20s | E1   | ARRIVE           |    -1 | 13 / 13 | Arrived at floor -1; opening doors (2.00s)
+   766.20s | E1   | DOOR_OPENED      |    -1 | 13 / 13 | Doors fully open
+   766.20s | E1   | DROPOFF          |    -1 | 13 / 13 | R65_retry1 exited (wait=333.82s, travel=235.97s, total=569.79s)
+   766.20s | E1   | DROPOFF          |    -1 | 13 / 13 | R121 exited (wait=279.17s, travel=134.96s, total=414.14s)
+   766.20s | E1   | DROPOFF          |    -1 | 13 / 13 | R112_retry2 exited (wait=255.76s, travel=27.73s, total=283.50s)
+   766.20s | E1   | DROPOFF          |    -1 | 13 / 13 | R134_retry2 exited (wait=255.76s, travel=27.73s, total=283.50s)
+   766.20s | E1   | PICKUP           |    -1 | 10 / 13 | R131_retry1 boarded -> dst 0 (wait=312.62s)
+   766.20s | E1   | BOARDING         |    -1 | 10 / 13 | 5 passenger movement(s), duration=6.37s
+   772.57s | E1   | DOOR_CLOSING     |    -1 | 10 / 13 | Closing doors (2.50s)
+   775.07s | E1   | DOOR_CLOSED      |    -1 | 10 / 13 | Doors closed; queue=[-2, 0, 2, 3, 4, 5, 6, 8, 9, 11, 20]
+   775.07s | E1   | MOVE_START       |    -1 | 10 / 13 | Moving DOWN from floor -1 -> -2 (eta=3.65s, queue=[-2, 0, 2, 3, 4, 5, 6, 8, 9, 11, 20])
+   778.72s | E1   | ARRIVE           |    -2 | 10 / 13 | Arrived at floor -2; opening doors (2.00s)
+   780.72s | E1   | DOOR_OPENED      |    -2 | 10 / 13 | Doors fully open
+   780.72s | E1   | PICKUP           |    -2 | 11 / 13 | R81_retry1 boarded -> dst 7 (wait=316.04s)
+   780.72s | E1   | PICKUP           |    -2 | 12 / 13 | R89_retry1 boarded -> dst 0 (wait=316.04s)
+   780.72s | E1   | PICKUP           |    -2 | 13 / 13 | R129_retry1 boarded -> dst 0 (wait=316.04s)
+   780.72s | E1   | BOARDING         |    -2 | 13 / 13 | 3 passenger movement(s), duration=3.76s
+   784.48s | E1   | DOOR_CLOSING     |    -2 | 13 / 13 | Closing doors (2.50s)
+   786.98s | E1   | DOOR_CLOSED      |    -2 | 13 / 13 | Doors closed; queue=[0, 2, 4, 5, 6, 7, 8, 9, 20]
+   786.98s | E1   | MOVE_START       |    -2 | 13 / 13 | Moving UP from floor -2 -> 0 (eta=5.16s, queue=[0, 2, 4, 5, 6, 7, 8, 9, 20])
+   789.56s | E1   | FLOOR_PASS       |    -1 | 13 / 13 | Passing floor -1 (heading to 0)
+   792.14s | E1   | ARRIVE           |     0 | 13 / 13 | Arrived at floor 0; opening doors (2.00s)
+   794.14s | E1   | DOOR_OPENED      |     0 | 13 / 13 | Doors fully open
+   794.14s | E1   | DROPOFF          |     0 | 13 / 13 | R131_retry1 exited (wait=312.62s, travel=27.94s, total=340.57s)
+   794.14s | E1   | DROPOFF          |     0 | 13 / 13 | R89_retry1 exited (wait=316.04s, travel=13.42s, total=329.46s)
+   794.14s | E1   | DROPOFF          |     0 | 13 / 13 | R129_retry1 exited (wait=316.04s, travel=13.42s, total=329.46s)
+   794.14s | E1   | PICKUP           |     0 | 11 / 13 | R138_retry3 boarded -> dst -1 (wait=55.67s)
+   794.14s | E1   | PICKUP           |     0 | 12 / 13 | R142_retry3 boarded -> dst 3 (wait=55.67s)
+   794.14s | E1   | PICKUP           |     0 | 13 / 13 | R143_retry3 boarded -> dst 7 (wait=55.67s)
+   794.14s | E1   | FULL_RETRY       |     0 | 13 / 13 | R149_retry2 could not board (car full) -> re-issued as R149_retry3
+   794.14s | E1   | BOARDING         |     0 | 13 / 13 | 6 passenger movement(s), duration=7.12s
+   794.14s | E1   | ASSIGN           |     0 | 13 / 13 | R149_retry3 assigned (floor 0 -> 1)
+   801.26s | E1   | DOOR_CLOSING     |     0 | 13 / 13 | Closing doors (2.50s)
+   803.76s | E1   | DOOR_CLOSED      |     0 | 13 / 13 | Doors closed; queue=[2, 3, 4, 5, 6, 7, 8, 9, 20, -1]
+   803.76s | E1   | MOVE_START       |     0 | 13 / 13 | Moving UP from floor 0 -> 2 (eta=5.16s, queue=[2, 3, 4, 5, 6, 7, 8, 9, 20, -1])
+   806.35s | E1   | FLOOR_PASS       |     1 | 13 / 13 | Passing floor 1 (heading to 2)
+   808.93s | E1   | ARRIVE           |     2 | 13 / 13 | Arrived at floor 2; opening doors (2.00s)
+   810.93s | E1   | DOOR_OPENED      |     2 | 13 / 13 | Doors fully open
+   810.93s | E1   | DROPOFF          |     2 | 13 / 13 | R111_retry2 exited (wait=255.76s, travel=72.46s, total=328.22s)
+   810.93s | E1   | PICKUP           |     2 | 13 / 13 | R115_retry3 boarded -> dst 14 (wait=92.06s)
+   810.93s | E1   | BOARDING         |     2 | 13 / 13 | 2 passenger movement(s), duration=2.57s
+   813.49s | E1   | DOOR_CLOSING     |     2 | 13 / 13 | Closing doors (2.50s)
+   815.99s | E1   | DOOR_CLOSED      |     2 | 13 / 13 | Doors closed; queue=[3, 4, 5, 6, 7, 8, 9, 14, 20, -1]
+   815.99s | E1   | MOVE_START       |     2 | 13 / 13 | Moving UP from floor 2 -> 3 (eta=3.65s, queue=[3, 4, 5, 6, 7, 8, 9, 14, 20, -1])
+   819.64s | E1   | ARRIVE           |     3 | 13 / 13 | Arrived at floor 3; opening doors (2.00s)
+   821.64s | E1   | DOOR_OPENED      |     3 | 13 / 13 | Doors fully open
+   821.64s | E1   | DROPOFF          |     3 | 13 / 13 | R142_retry3 exited (wait=55.67s, travel=27.50s, total=83.18s)
+   821.64s | E1   | PICKUP           |     3 | 13 / 13 | R130_retry2 boarded -> dst 7 (wait=112.98s)
+   821.64s | E1   | BOARDING         |     3 | 13 / 13 | 2 passenger movement(s), duration=2.25s
+   823.89s | E1   | DOOR_CLOSING     |     3 | 13 / 13 | Closing doors (2.50s)
+   826.39s | E1   | DOOR_CLOSED      |     3 | 13 / 13 | Doors closed; queue=[4, 5, 6, 7, 8, 9, 14, 20, -1]
+   826.39s | E1   | MOVE_START       |     3 | 13 / 13 | Moving UP from floor 3 -> 4 (eta=3.65s, queue=[4, 5, 6, 7, 8, 9, 14, 20, -1])
+   830.04s | E1   | ARRIVE           |     4 | 13 / 13 | Arrived at floor 4; opening doors (2.00s)
+   832.04s | E1   | DOOR_OPENED      |     4 | 13 / 13 | Doors fully open
+   832.04s | E1   | DROPOFF          |     4 | 13 / 13 | R122_retry2 exited (wait=255.76s, travel=93.58s, total=349.34s)
+   832.04s | E1   | BOARDING         |     4 | 12 / 13 | 1 passenger movement(s), duration=0.94s
+   832.99s | E1   | DOOR_CLOSING     |     4 | 12 / 13 | Closing doors (2.50s)
+   835.49s | E1   | DOOR_CLOSED      |     4 | 12 / 13 | Doors closed; queue=[5, 6, 7, 8, 9, 11, 14, 20, 0, -1]
+   835.49s | E1   | MOVE_START       |     4 | 12 / 13 | Moving UP from floor 4 -> 5 (eta=3.65s, queue=[5, 6, 7, 8, 9, 11, 14, 20, 0, -1])
+   839.14s | E1   | ARRIVE           |     5 | 12 / 13 | Arrived at floor 5; opening doors (2.00s)
+   841.14s | E1   | DOOR_OPENED      |     5 | 12 / 13 | Doors fully open
+   841.14s | E1   | DROPOFF          |     5 | 12 / 13 | R119_retry2 exited (wait=255.76s, travel=102.67s, total=358.43s)
+   841.14s | E1   | DROPOFF          |     5 | 12 / 13 | R126_retry2 exited (wait=255.76s, travel=102.67s, total=358.43s)
+   841.14s | E1   | BOARDING         |     5 | 10 / 13 | 2 passenger movement(s), duration=2.86s
+   844.00s | E1   | DOOR_CLOSING     |     5 | 10 / 13 | Closing doors (2.50s)
+   846.50s | E1   | DOOR_CLOSED      |     5 | 10 / 13 | Doors closed; queue=[6, 7, 8, 9, 11, 14, 20, 0, -1]
+   846.50s | E1   | MOVE_START       |     5 | 10 / 13 | Moving UP from floor 5 -> 6 (eta=3.65s, queue=[6, 7, 8, 9, 11, 14, 20, 0, -1])
+   850.15s | E1   | ARRIVE           |     6 | 10 / 13 | Arrived at floor 6; opening doors (2.00s)
+   852.15s | E1   | DOOR_OPENED      |     6 | 10 / 13 | Doors fully open
+   852.15s | E1   | DROPOFF          |     6 | 10 / 13 | R128_retry2 exited (wait=255.76s, travel=113.68s, total=369.45s)
+   852.15s | E1   | BOARDING         |     6 |  9 / 13 | 1 passenger movement(s), duration=1.74s
+   853.89s | E1   | DOOR_CLOSING     |     6 |  9 / 13 | Closing doors (2.50s)
+   856.39s | E1   | DOOR_CLOSED      |     6 |  9 / 13 | Doors closed; queue=[7, 8, 9, 11, 14, 20, 0, -1]
+   856.39s | E1   | MOVE_START       |     6 |  9 / 13 | Moving UP from floor 6 -> 7 (eta=3.65s, queue=[7, 8, 9, 11, 14, 20, 0, -1])
+   860.04s | E1   | ARRIVE           |     7 |  9 / 13 | Arrived at floor 7; opening doors (2.00s)
+   862.04s | E1   | DOOR_OPENED      |     7 |  9 / 13 | Doors fully open
+   862.04s | E1   | DROPOFF          |     7 |  9 / 13 | R81_retry1 exited (wait=316.04s, travel=81.32s, total=397.37s)
+   862.04s | E1   | DROPOFF          |     7 |  9 / 13 | R143_retry3 exited (wait=55.67s, travel=67.90s, total=123.58s)
+   862.04s | E1   | DROPOFF          |     7 |  9 / 13 | R130_retry2 exited (wait=112.98s, travel=40.40s, total=153.38s)
+   862.04s | E1   | BOARDING         |     7 |  6 / 13 | 3 passenger movement(s), duration=4.52s
+   866.56s | E1   | DOOR_CLOSING     |     7 |  6 / 13 | Closing doors (2.50s)
+   869.06s | E1   | DOOR_CLOSED      |     7 |  6 / 13 | Doors closed; queue=[8, 9, 11, 14, 20, 0, -1]
+   869.06s | E1   | MOVE_START       |     7 |  6 / 13 | Moving UP from floor 7 -> 8 (eta=3.65s, queue=[8, 9, 11, 14, 20, 0, -1])
+   872.71s | E1   | ARRIVE           |     8 |  6 / 13 | Arrived at floor 8; opening doors (2.00s)
+   874.71s | E1   | DOOR_OPENED      |     8 |  6 / 13 | Doors fully open
+   874.71s | E1   | DROPOFF          |     8 |  6 / 13 | R102_retry2 exited (wait=255.76s, travel=136.25s, total=392.01s)
+   874.71s | E1   | BOARDING         |     8 |  5 / 13 | 1 passenger movement(s), duration=1.76s
+   876.48s | E1   | DOOR_CLOSING     |     8 |  5 / 13 | Closing doors (2.50s)
+   878.98s | E1   | DOOR_CLOSED      |     8 |  5 / 13 | Doors closed; queue=[9, 11, 14, 20, 0, -1]
+   878.98s | E1   | MOVE_START       |     8 |  5 / 13 | Moving UP from floor 8 -> 9 (eta=3.65s, queue=[9, 11, 14, 20, 0, -1])
+   882.63s | E1   | ARRIVE           |     9 |  5 / 13 | Arrived at floor 9; opening doors (2.00s)
+   884.63s | E1   | DOOR_OPENED      |     9 |  5 / 13 | Doors fully open
+   884.63s | E1   | DROPOFF          |     9 |  5 / 13 | R59_retry1 exited (wait=324.44s, travel=191.97s, total=516.41s)
+   884.63s | E1   | PICKUP           |     9 |  5 / 13 | R145_retry2 boarded -> dst 0 (wait=215.18s)
+   884.63s | E1   | BOARDING         |     9 |  5 / 13 | 2 passenger movement(s), duration=2.70s
+   887.33s | E1   | DOOR_CLOSING     |     9 |  5 / 13 | Closing doors (2.50s)
+   889.83s | E1   | DOOR_CLOSED      |     9 |  5 / 13 | Doors closed; queue=[11, 14, 20, 0, -1]
+   889.83s | E1   | MOVE_START       |     9 |  5 / 13 | Moving UP from floor 9 -> 11 (eta=5.16s, queue=[11, 14, 20, 0, -1])
+   892.41s | E1   | FLOOR_PASS       |    10 |  5 / 13 | Passing floor 10 (heading to 11)
+   894.99s | E1   | ARRIVE           |    11 |  5 / 13 | Arrived at floor 11; opening doors (2.00s)
+   896.99s | E1   | DOOR_OPENED      |    11 |  5 / 13 | Doors fully open
+   896.99s | E1   | PICKUP           |    11 |  6 / 13 | R14 boarded -> dst 18 (wait=854.77s)
+   896.99s | E1   | PICKUP           |    11 |  7 / 13 | R83 boarded -> dst 7 (wait=654.33s)
+   896.99s | E1   | PICKUP           |    11 |  8 / 13 | R120 boarded -> dst -1 (wait=546.41s)
+   896.99s | E1   | BOARDING         |    11 |  8 / 13 | 3 passenger movement(s), duration=3.00s
+   900.00s | E1   | DOOR_CLOSING     |    11 |  8 / 13 | Closing doors (2.50s)
+   902.50s | E1   | DOOR_CLOSED      |    11 |  8 / 13 | Doors closed; queue=[14, 18, 20, 7, 0, -1]
+   902.50s | E1   | MOVE_START       |    11 |  8 / 13 | Moving UP from floor 11 -> 14 (eta=6.42s, queue=[14, 18, 20, 7, 0, -1])
+   904.63s | E1   | FLOOR_PASS       |    12 |  8 / 13 | Passing floor 12 (heading to 14)
+   906.77s | E1   | FLOOR_PASS       |    13 |  8 / 13 | Passing floor 13 (heading to 14)
+   908.91s | E1   | ARRIVE           |    14 |  8 / 13 | Arrived at floor 14; opening doors (2.00s)
+   910.91s | E1   | DOOR_OPENED      |    14 |  8 / 13 | Doors fully open
+   910.91s | E1   | DROPOFF          |    14 |  8 / 13 | R115_retry3 exited (wait=92.06s, travel=99.98s, total=192.04s)
+   910.91s | E1   | BOARDING         |    14 |  7 / 13 | 1 passenger movement(s), duration=1.29s
+   912.20s | E1   | DOOR_CLOSING     |    14 |  7 / 13 | Closing doors (2.50s)
+   914.70s | E1   | DOOR_CLOSED      |    14 |  7 / 13 | Doors closed; queue=[18, 20, 7, 0, -1]
+   914.70s | E1   | MOVE_START       |    14 |  7 / 13 | Moving UP from floor 14 -> 18 (eta=7.67s, queue=[18, 20, 7, 0, -1])
+   916.62s | E1   | FLOOR_PASS       |    15 |  7 / 13 | Passing floor 15 (heading to 18)
+   918.53s | E1   | FLOOR_PASS       |    16 |  7 / 13 | Passing floor 16 (heading to 18)
+   920.45s | E1   | FLOOR_PASS       |    17 |  7 / 13 | Passing floor 17 (heading to 18)
+   922.37s | E1   | ARRIVE           |    18 |  7 / 13 | Arrived at floor 18; opening doors (2.00s)
+   924.37s | E1   | DOOR_OPENED      |    18 |  7 / 13 | Doors fully open
+   924.37s | E1   | DROPOFF          |    18 |  7 / 13 | R14 exited (wait=854.77s, travel=27.38s, total=882.15s)
+   924.37s | E1   | BOARDING         |    18 |  6 / 13 | 1 passenger movement(s), duration=1.47s
+   925.84s | E1   | DOOR_CLOSING     |    18 |  6 / 13 | Closing doors (2.50s)
+   928.34s | E1   | DOOR_CLOSED      |    18 |  6 / 13 | Doors closed; queue=[20, 7, 0, -1]
+   928.34s | E1   | MOVE_START       |    18 |  6 / 13 | Moving UP from floor 18 -> 20 (eta=5.16s, queue=[20, 7, 0, -1])
+   930.92s | E1   | FLOOR_PASS       |    19 |  6 / 13 | Passing floor 19 (heading to 20)
+   933.50s | E1   | ARRIVE           |    20 |  6 / 13 | Arrived at floor 20; opening doors (2.00s)
+   935.50s | E1   | DOOR_OPENED      |    20 |  6 / 13 | Doors fully open
+   935.50s | E1   | DROPOFF          |    20 |  6 / 13 | R98_retry1 exited (wait=324.44s, travel=242.85s, total=567.28s)
+   935.50s | E1   | DROPOFF          |    20 |  6 / 13 | R118_retry1 exited (wait=317.12s, travel=226.84s, total=543.96s)
+   935.50s | E1   | BOARDING         |    20 |  4 / 13 | 2 passenger movement(s), duration=2.54s
+   938.04s | E1   | DOOR_CLOSING     |    20 |  4 / 13 | Closing doors (2.50s)
+   940.54s | E1   | DOOR_CLOSED      |    20 |  4 / 13 | Doors closed; queue=[7, 0, -1]
+   940.54s | E1   | MOVE_START       |    20 |  4 / 13 | Moving DOWN from floor 20 -> 7 (eta=18.92s, queue=[7, 0, -1])
+   941.99s | E1   | FLOOR_PASS       |    19 |  4 / 13 | Passing floor 19 (heading to 7)
+   943.45s | E1   | FLOOR_PASS       |    18 |  4 / 13 | Passing floor 18 (heading to 7)
+   944.90s | E1   | FLOOR_PASS       |    17 |  4 / 13 | Passing floor 17 (heading to 7)
+   946.36s | E1   | FLOOR_PASS       |    16 |  4 / 13 | Passing floor 16 (heading to 7)
+   947.81s | E1   | FLOOR_PASS       |    15 |  4 / 13 | Passing floor 15 (heading to 7)
+   949.27s | E1   | FLOOR_PASS       |    14 |  4 / 13 | Passing floor 14 (heading to 7)
+   950.72s | E1   | FLOOR_PASS       |    13 |  4 / 13 | Passing floor 13 (heading to 7)
+   952.18s | E1   | FLOOR_PASS       |    12 |  4 / 13 | Passing floor 12 (heading to 7)
+   953.63s | E1   | FLOOR_PASS       |    11 |  4 / 13 | Passing floor 11 (heading to 7)
+   955.09s | E1   | FLOOR_PASS       |    10 |  4 / 13 | Passing floor 10 (heading to 7)
+   956.55s | E1   | FLOOR_PASS       |     9 |  4 / 13 | Passing floor 9 (heading to 7)
+   958.00s | E1   | FLOOR_PASS       |     8 |  4 / 13 | Passing floor 8 (heading to 7)
+   959.46s | E1   | ARRIVE           |     7 |  4 / 13 | Arrived at floor 7; opening doors (2.00s)
+   961.46s | E1   | DOOR_OPENED      |     7 |  4 / 13 | Doors fully open
+   961.46s | E1   | DROPOFF          |     7 |  4 / 13 | R83 exited (wait=654.33s, travel=64.46s, total=718.80s)
+   961.46s | E1   | BOARDING         |     7 |  3 / 13 | 1 passenger movement(s), duration=0.94s
+   962.40s | E1   | DOOR_CLOSING     |     7 |  3 / 13 | Closing doors (2.50s)
+   964.90s | E1   | DOOR_CLOSED      |     7 |  3 / 13 | Doors closed; queue=[0, -1]
+   964.90s | E1   | MOVE_START       |     7 |  3 / 13 | Moving DOWN from floor 7 -> 0 (eta=11.42s, queue=[0, -1])
+   966.53s | E1   | FLOOR_PASS       |     6 |  3 / 13 | Passing floor 6 (heading to 0)
+   968.16s | E1   | FLOOR_PASS       |     5 |  3 / 13 | Passing floor 5 (heading to 0)
+   969.79s | E1   | FLOOR_PASS       |     4 |  3 / 13 | Passing floor 4 (heading to 0)
+   971.42s | E1   | FLOOR_PASS       |     3 |  3 / 13 | Passing floor 3 (heading to 0)
+   973.05s | E1   | FLOOR_PASS       |     2 |  3 / 13 | Passing floor 2 (heading to 0)
+   974.68s | E1   | FLOOR_PASS       |     1 |  3 / 13 | Passing floor 1 (heading to 0)
+   976.31s | E1   | ARRIVE           |     0 |  3 / 13 | Arrived at floor 0; opening doors (2.00s)
+   978.31s | E1   | DOOR_OPENED      |     0 |  3 / 13 | Doors fully open
+   978.31s | E1   | DROPOFF          |     0 |  3 / 13 | R145_retry2 exited (wait=215.18s, travel=93.69s, total=308.87s)
+   978.31s | E1   | PICKUP           |     0 |  3 / 13 | R149_retry3 boarded -> dst 1 (wait=184.17s)
+   978.31s | E1   | BOARDING         |     0 |  3 / 13 | 2 passenger movement(s), duration=2.56s
+   980.87s | E1   | DOOR_CLOSING     |     0 |  3 / 13 | Closing doors (2.50s)
+   983.37s | E1   | DOOR_CLOSED      |     0 |  3 / 13 | Doors closed; queue=[-1, 1]
+   983.37s | E1   | MOVE_START       |     0 |  3 / 13 | Moving DOWN from floor 0 -> -1 (eta=3.65s, queue=[-1, 1])
+   987.02s | E1   | ARRIVE           |    -1 |  3 / 13 | Arrived at floor -1; opening doors (2.00s)
+   989.02s | E1   | DOOR_OPENED      |    -1 |  3 / 13 | Doors fully open
+   989.02s | E1   | DROPOFF          |    -1 |  3 / 13 | R138_retry3 exited (wait=55.67s, travel=194.88s, total=250.56s)
+   989.02s | E1   | DROPOFF          |    -1 |  3 / 13 | R120 exited (wait=546.41s, travel=92.03s, total=638.44s)
+   989.02s | E1   | BOARDING         |    -1 |  1 / 13 | 2 passenger movement(s), duration=2.30s
+   991.33s | E1   | DOOR_CLOSING     |    -1 |  1 / 13 | Closing doors (2.50s)
+   993.83s | E1   | DOOR_CLOSED      |    -1 |  1 / 13 | Doors closed; queue=[1]
+   993.83s | E1   | MOVE_START       |    -1 |  1 / 13 | Moving UP from floor -1 -> 1 (eta=5.16s, queue=[1])
+   996.41s | E1   | FLOOR_PASS       |     0 |  1 / 13 | Passing floor 0 (heading to 1)
+   998.99s | E1   | ARRIVE           |     1 |  1 / 13 | Arrived at floor 1; opening doors (2.00s)
+  1000.99s | E1   | DOOR_OPENED      |     1 |  1 / 13 | Doors fully open
+  1000.99s | E1   | DROPOFF          |     1 |  1 / 13 | R149_retry3 exited (wait=184.17s, travel=22.68s, total=206.85s)
+  1000.99s | E1   | BOARDING         |     1 |  0 / 13 | 1 passenger movement(s), duration=0.90s
+  1001.89s | E1   | DOOR_CLOSING     |     1 |  0 / 13 | Closing doors (2.50s)
+  1004.39s | E1   | DOOR_CLOSED      |     1 |  0 / 13 | Doors closed; queue=[]
+  1004.39s | E1   | IDLE             |     1 |  0 / 13 | Queue empty; waiting for calls
