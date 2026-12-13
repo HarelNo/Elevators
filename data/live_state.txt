@@ -1,10 +1,10 @@
 ====================================================================================
-  LIVE BUILDING VISUALIZER  |  Ariel Tower (seed=42)  |  t =  112.6s (2.0x)
-  Algorithm: 2. SCAN / LOOK (Directional Collective)  |  Interactive Manual (Auto-Random: OFF)
+  LIVE BUILDING VISUALIZER  |  Ariel Tower (seed=42)  |  t =  257.8s (PAUSED, 2.0x)
+  Algorithm: 5. ESP32 Remote (WiFi TCP)  |  Interactive Manual (FINISHED)
 ====================================================================================
  ID   | STATUS     | FLOOR   | TARGET | PERSONS  | LOAD (kg)   | STOPS | QUEUE
 ------+------------+---------+--------+----------+-------------+-------+------------
- E1   | CLOSING    |    8.0  | -      |  0 / 13  |     0 / 1000|     6 | []
+ E1   | IDLE       |    1.0  | -      |  0 / 13  |     0 / 1000|    14 | []
  E2   | IDLE       |   10.0  | -      |  0 / 20  |     0 / 1600|     0 | []
 
   BUILDING SHAFTS:
@@ -21,25 +21,27 @@
    11    |   .  |      |      |      |      |
    10    |   .  |      |      | [ 0/20 -]   |
     9    |   .  |      |      | xxxxxxxxxxx |
-    8    |   .  | [ 0/13 C]   | xxxxxxxxxxx |
+    8    |   .  |      |      | xxxxxxxxxxx |
     7    |   .  |      |      | xxxxxxxxxxx |
     6    |   .  |      |      | xxxxxxxxxxx |
     5    |   .  |      |      | xxxxxxxxxxx |
     4    |   .  |      |      | xxxxxxxxxxx |
     3    |   .  |      |      | xxxxxxxxxxx |
     2    |   .  |      |      | xxxxxxxxxxx |
-    1    |   .  |      |      | xxxxxxxxxxx |
+    1    |   .  | [ 0/13 -]   | xxxxxxxxxxx |
     0(L) |   .  |      |      |      |      |
    -1    |   .  |      |      | xxxxxxxxxxx |
    -2    |   .  |      |      | xxxxxxxxxxx |
 ------------------------------------------------------------------------------------
-  Requests: 5 | Waiting: 0 | In Transit: 0 | Completed: 5 | Full Retries: 0
-  Avg Wait: 10.00s | Avg Travel: 26.04s | Avg Total: 36.04s | P95: 62.66s
+  Requests: 17 | Waiting: 0 | In Transit: 0 | Completed: 17 | Full Retries: 0
+  Avg Wait: 50.01s | Avg Travel: 28.91s | Avg Total: 78.93s | P95: 106.24s
 ------------------------------------------------------------------------------------
   Recent Activity:
-    [ 89.82s] ARRIVE  E1 reached floor 1 (opening doors)
-    [ 91.82s] DROPOFF M3   <- E1 at floor 1 (total=37.60s)
-    [ 91.82s] DROPOFF M4   <- E1 at floor 1 (total=34.84s)
-    [107.66s] ARRIVE  E1 reached floor 8 (opening doors)
-    [109.66s] DROPOFF M2   <- E1 at floor 8 (total=62.66s)
+    [194.39s] DROPOFF M15  <- E1 at floor 9 (total=102.72s)
+    [204.10s] ARRIVE  E1 reached floor 12 (opening doors)
+    [206.10s] PICKUP  M17  -> E1 at floor 12 (heading to 1)
+    [225.62s] ARRIVE  E1 reached floor 1 (opening doors)
+    [227.62s] DROPOFF M17  <- E1 at floor 1 (total=106.24s)
 ====================================================================================
+
+[[SIMULATION_ENDED]]

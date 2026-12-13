@@ -21,8 +21,8 @@
 #include <algorithm>
 
 // ==================== USER WIFI CONFIGURATION ====================
-const char* WIFI_SSID     = "Ariel-University";
-const char* WIFI_PASSWORD = ""; // Leave empty for open WiFi
+const char* WIFI_SSID     = "Harel";
+const char* WIFI_PASSWORD = "h12345678"; // Leave empty for open WiFi
 const uint16_t TCP_PORT   = 5000;
 // =================================================================
 
