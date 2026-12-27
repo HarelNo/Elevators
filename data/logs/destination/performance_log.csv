@@ -15,3 +15,4 @@ run_timestamp,config_file,config_sha256,building_name,building_type,floors_count
 2026-12-13T11:17:06.8086708,config/example.config.json,8ced7037,Ariel Tower,office,23,2,607,data\requests.csv,20,DESTINATION,20.935,68.103,89.038,159.097,194.191,28,1
 2026-12-13T11:25:42.8420039,config/example.config.json,8ced7037,Ariel Tower,office,23,2,15991,data\requests.csv,200,DESTINATION,97.652,84.031,181.684,416.154,743.377,159,39
 2026-12-13T11:29:34.7667289,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,interactive-manual(2 manual_ 2 total),2,DESTINATION,0.000,0.000,0.000,0.000,0.000,2,0
+2026-12-13T22:53:30.0854254,config/example.config.json,8ced7037,Ariel Tower,office,23,2,42,interactive-manual(0 manual_ 0 total),0,DESTINATION,0.000,0.000,0.000,0.000,0.000,0,0

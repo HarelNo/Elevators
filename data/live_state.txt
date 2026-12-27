@@ -1,10 +1,10 @@
 ====================================================================================
-  LIVE BUILDING VISUALIZER  |  Ariel Tower (seed=42)  |  t =  257.8s (PAUSED, 2.0x)
-  Algorithm: 5. ESP32 Remote (WiFi TCP)  |  Interactive Manual (FINISHED)
+  LIVE BUILDING VISUALIZER  |  Ariel Tower (seed=42)  |  t =    0.0s (PAUSED, 1.0x)
+  Algorithm: 4. Destination Control  |  Interactive Manual (FINISHED)
 ====================================================================================
  ID   | STATUS     | FLOOR   | TARGET | PERSONS  | LOAD (kg)   | STOPS | QUEUE
 ------+------------+---------+--------+----------+-------------+-------+------------
- E1   | IDLE       |    1.0  | -      |  0 / 13  |     0 / 1000|    14 | []
+ E1   | IDLE       |    0.0  | -      |  0 / 13  |     0 / 1000|     0 | []
  E2   | IDLE       |   10.0  | -      |  0 / 20  |     0 / 1600|     0 | []
 
   BUILDING SHAFTS:
@@ -28,20 +28,13 @@
     4    |   .  |      |      | xxxxxxxxxxx |
     3    |   .  |      |      | xxxxxxxxxxx |
     2    |   .  |      |      | xxxxxxxxxxx |
-    1    |   .  | [ 0/13 -]   | xxxxxxxxxxx |
-    0(L) |   .  |      |      |      |      |
+    1    |   .  |      |      | xxxxxxxxxxx |
+    0(L) |   .  | [ 0/13 -]   |      |      |
    -1    |   .  |      |      | xxxxxxxxxxx |
    -2    |   .  |      |      | xxxxxxxxxxx |
 ------------------------------------------------------------------------------------
-  Requests: 17 | Waiting: 0 | In Transit: 0 | Completed: 17 | Full Retries: 0
-  Avg Wait: 50.01s | Avg Travel: 28.91s | Avg Total: 78.93s | P95: 106.24s
-------------------------------------------------------------------------------------
-  Recent Activity:
-    [194.39s] DROPOFF M15  <- E1 at floor 9 (total=102.72s)
-    [204.10s] ARRIVE  E1 reached floor 12 (opening doors)
-    [206.10s] PICKUP  M17  -> E1 at floor 12 (heading to 1)
-    [225.62s] ARRIVE  E1 reached floor 1 (opening doors)
-    [227.62s] DROPOFF M17  <- E1 at floor 1 (total=106.24s)
+  Requests: 0 | Waiting: 0 | In Transit: 0 | Completed: 0 | Full Retries: 0
+  Avg Wait: 0.00s | Avg Travel: 0.00s | Avg Total: 0.00s | P95: 0.00s
 ====================================================================================
 
 [[SIMULATION_ENDED]]

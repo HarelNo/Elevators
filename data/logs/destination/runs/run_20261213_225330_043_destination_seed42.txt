@@ -1,0 +1,34 @@
+================================================================================
+                  SMART ELEVATOR SIMULATION - RUN REPORT
+================================================================================
+Run Timestamp     : 2026-12-13 22:53:30
+Algorithm         : 4. Destination Control (DESTINATION)
+Building          : Ariel Tower (type=office, floors=-2..20 [23 total], elevators=2)
+Config File       : config/example.config.json (sha256=8ced7037)
+Seed              : 42
+Workload          : interactive-manual(0 manual, 0 total)
+
+--------------------------------------------------------------------------------
+OVERALL PERFORMANCE STATISTICS
+--------------------------------------------------------------------------------
+Total Requests    : 0
+Completed         : 0
+Average Wait Time : 0.000 s
+Average Travel    : 0.000 s
+Average Total Time: 0.000 s  <-- Primary Objective
+P95 Total Time    : 0.000 s
+Max Total Time    : 0.000 s
+Total Stops       : 0
+Full-Car Retries  : 0
+
+PER-ELEVATOR SUMMARY
+  ID     | Stops      | Final Floor  | Capacity   | Served Floors
+  -------+------------+--------------+------------+-----------------------------
+  E1     | 0          | 0            | 13 / 1000kg | -2..20 (23 floors)
+  E2     | 0          | 10           | 20 / 1600kg | 0..20 (12 floors)
+
+================================================================================
+EXACT ELEVATOR ACTION HISTORY (0 events)
+================================================================================
+TIME (s)   | ELEV | ACTION           | FLOOR | ONBOARD | DETAILS
+-----------+------+------------------+-------+---------+----------------------------------------
