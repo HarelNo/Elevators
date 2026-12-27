@@ -174,11 +174,66 @@ data/
 
 ## 6. Verification & Quick Start
 
-### Automated Test Suite (**39 tests passing**)
+### Automated Test Suite (**40 tests passing**)
 - **JSON Input Validation (19 tests):** Validates [`config/example.config.json`](config/example.config.json), rejects **16 dedicated invalid JSON files** under `config/invalid/` (covering `additionalProperties: false`, missing fields, invalid enums, malformed syntax, and semantic rules), plus `Request` & `Response` checks.
 - **Algorithm Unit Tests (12 tests):** Verifies reachability, person/weight capacity limits, direction preference, LOOK sweeps, zone partitioning + overflow, and destination grouping.
-- **Simulation & Report Tests (8 tests):** Verifies kinematic math, seed determinism, `output.csv` ordering invariants, full-car retries, and per-algorithm report/log generation.
+- **Simulation, Report & ESP32 Tests (9 tests):** Verifies kinematic math, seed determinism, `output.csv` ordering invariants, full-car retries, per-algorithm report/log generation, and end-to-end NDJSON TCP communication against a mock ESP32 server.
 
-### Running the Project
-- **All-in-One Launcher** (choose simulation mode, config, and algorithm): double-click [`launch.bat`](launch.bat) or run `.\run.ps1`
-- **Run All 39 Tests:** double-click [`test.bat`](test.bat) or run `.\test.bat`
+### How to Run (Execution Tree)
+
+```text
+Smart Elevator Allocation System
+│
+├── launch.bat  (or .\run.ps1)  ──► Compiles src\main\java & opens Interactive Launcher
+│   │
+│   ├── 1) Building Spec JSON   ──► Default: config/example.config.json (or any CONTRACT.md JSON)
+│   │
+│   ├── 2) Seed Option
+│   │   ├── 1) Use seed from config JSON (e.g. seed=42)
+│   │   ├── 2) Random seed in range (min..max)  ──► Overrides seed in memory
+│   │   └── 3) Custom seed manually
+│   │
+│   ├── 3) Allocation Algorithm (Modes 1–4)
+│   │   ├── 1) Nearest Car with Direction       (NearestCarAlgorithm.java)
+│   │   ├── 2) SCAN / LOOK                      (ScanLookAlgorithm.java)
+│   │   ├── 3) Sectoring / Zoning               (SectoringAlgorithm.java)
+│   │   ├── 4) Destination Control              (DestinationControlAlgorithm.java)
+│   │   └── 5) ESP32 Remote (WiFi TCP)          (Esp32RemoteAllocator.java -> IP:5000)
+│   │
+│   └── 4) Simulation Mode
+│       ├── 1) Visual Desktop GUI (BuildingSimulator.java — Java Swing)
+│       │      • Animated building shafts, lobby highlight, car occupancy & states
+│       │      • Controls: Play/Pause, Step, Reset, Speed (1x–Max), Run All & Compare, View Log
+│       │      • Outputs: data/output.csv + data/logs/<algo>/
+│       │
+│       ├── 2) Live Active Terminal (LiveTerminalSimulator.java)
+│       │      • Continuous seeded random passenger stream at 1.0x real-time (Ctrl+C to stop)
+│       │      • Auto-opens 2nd window: LiveBuildingViewer (reads data/live_state.txt)
+│       │      • Outputs: data/logs/<algo>/ (performance_log.csv + timestamped run report)
+│       │
+│       ├── 3) Interactive Manual Terminal (InteractiveTerminalSimulator.java)
+│       │      • Live 1.0x simulation controlled by terminal commands:
+│       │          "1,8" (add request floor 1 -> 8), "status", "step <sec>",
+│       │          "speed <x>", "pause"/"resume", "auto on|off", "quit"
+│       │      • Auto-opens 2nd window: LiveBuildingViewer (reads data/live_state.txt)
+│       │      • Outputs: data/logs/<algo>/ (performance_log.csv + timestamped run report)
+│       │
+│       ├── 4) Fast Headless Simulation (BuildingSimulator.java --headless)
+│       │      • Instant discrete-event run for 1 selected algorithm (profiles: auto/up_peak/down_peak/mixed/uniform)
+│       │      • Outputs: data/output_<algo>.csv + data/logs/<algo>/
+│       │
+│       └── 5) Fast Headless Benchmark — Compare All 4 (BuildingSimulator.java --algo all --headless)
+│              • Runs Algorithms 1–4 back-to-back on identical config + seed + requests
+│              • Prints comparison table + saves data/output_<algo>.csv + data/logs/<algo>/
+│              • Auto-updates data/simulation_outputs_by_algorithm.md
+│
+├── flash_esp32.bat [COM3]      ──► ESP32-S3 Firmware Setup (run once or after WiFi/code edits)
+│   ├── 1) Compiles esp32/elevator_allocator_esp32/elevator_allocator_esp32.ino (Destination Control)
+│   ├── 2) Uploads to ESP32-S3 over USB (COM3)
+│   └── 3) Opens Serial Monitor (115200 baud) to display "[READY] ESP32 IP Address: x.x.x.x"
+│
+└── test.bat                    ──► Compiles & runs AllTestsRunner (40 automated tests)
+    ├── JsonInputValidationTest (19 tests: example.config.json + 16 invalid files in config/invalid/ + Rules 6 & 8)
+    ├── AlgorithmsTest          (12 tests: reachability, capacity, and each of the 4 algorithms)
+    └── SimulationTest          (9 tests: kinematics, determinism, output.csv, full-car retries, logs, mock ESP32 TCP)
+```
